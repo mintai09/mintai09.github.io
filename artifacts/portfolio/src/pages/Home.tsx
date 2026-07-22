@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ExternalLink, Github, Mail, ArrowRight, ArrowDown } from 'lucide-react';
+import { ExternalLink, Github, Mail, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
 import profileImg from '@/assets/profile.jpg';
 
 // --- DATA ---
 const METRICS = [
   { label: '연구 경력', value: '6년+' },
-  { label: 'SCI(E) 논문', value: '4편', sub: '(제1저자 2편)' },
+  { label: 'SCI(E) 논문', value: '4편', sub: '(제1저자 3편)' },
   { label: '국내 학회 논문', value: '10편+' },
   { label: '참여 국가과제', value: '6개' },
 ];
@@ -89,15 +89,89 @@ const EXPERIENCE = [
 ];
 
 const PAPERS_SCI = [
-  { title: 'Power Transformer Voltages Classification with Acoustic Signal in Various Noisy Environments', journal: 'Sensors', note: '제1저자' },
-  { title: 'Deep-Learning-Based Natural Ventilation Rate Prediction with Auxiliary Data in Mismeasurement Sensing Environments', journal: 'Electronics', note: '' },
-  { title: 'Time Series Prediction Methodology and Ensemble Model Using Real-World Data', journal: 'Electronics', note: '' },
-  { title: 'Augmenting Knowledge for Individual NVR Prediction in Different Spatial and Temporal Cross-Building Environments', journal: 'Electronics', note: '' },
+  {
+    title: 'Power Transformer Voltages Classification with Acoustic Signal in Various Noisy Environments',
+    journal: 'Sensors',
+    year: '2022',
+    note: '제1저자',
+    category: '음향 · 신호처리',
+    summary: '실환경 소음 속에서 변압기의 음향 신호만으로 이상 전압 상태를 분류. 멜-스펙트로그램 변환과 U-Net 기반 노이즈 억제, CNN 분류를 결합해 다양한 소음 환경에서도 94% 이상의 분류 정확도를 달성.',
+  },
+  {
+    title: 'Time Series Prediction Methodology and Ensemble Model Using Real-World Data',
+    journal: 'Electronics',
+    year: '2023',
+    note: '제1저자',
+    category: '시계열 예측',
+    summary: 'IoT 환경의 실측 전력 데이터를 대상으로 한 시계열 예측 방법론. 전통 기법과 딥러닝 모델을 결합한 앙상블 설계로 소규모 부하의 큰 변동성에도 안정적인 장기 예측 성능을 확보.',
+  },
+  {
+    title: 'Deep-Learning-Based Natural Ventilation Rate Prediction with Auxiliary Data in Mismeasurement Sensing Environments',
+    journal: 'Electronics',
+    year: '2023',
+    note: '공동저자',
+    category: '시계열 예측',
+    summary: '센서 오측정이 발생하는 환경에서 차압·바람·온습도 등 IoT 데이터를 이용한 자연환기량 예측. 보조 데이터(Auxiliary Data)를 활용해 오측정 구간에서도 신뢰도 높은 예측을 유지.',
+  },
+  {
+    title: 'Augmenting Knowledge for Individual NVR Prediction in Different Spatial and Temporal Cross-Building Environments',
+    journal: 'Electronics',
+    year: '2024',
+    note: '제1저자',
+    category: '일반화 · 도메인 적응',
+    summary: '공간·시간이 다른 건물 간(Cross-Building) 환경에서 자연환기량 예측 모델의 지식 공유 방법을 연구. 전이학습과 앙상블 기반 지식 증강으로 개별 건물 환경에 맞는 일반화 성능을 개선.',
+  },
+];
+
+const PAPERS_DOMESTIC = [
+  { title: '빠른 응답을 위한 규칙 기반 무인 커피 음성 주문 시스템', venue: 'KIISE Transactions on Computing Practices (KCI)', year: '2025', category: '음성 주문 시스템' },
+  { title: '드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2024', category: '음성 주문 시스템' },
+  { title: '잡음에 강한 딥러닝 모델을 적용한 음향 신호를 이용한 변압기의 이상전압 상태 분류', venue: '상명대학교 석사학위논문', year: '2024', category: '음향 · 신호처리' },
+  { title: '임베디드 환경에서 딥러닝 기반 디지털 헬스케어 시스템의 성능 비교: Jetson TX2 NX와 Raspberry Pi 4', venue: '한국정보기술학회 추계 종합학술대회', year: '2023', category: '의료 AI' },
+  { title: '질병 이력의 자연어 분석 기반 임상시험 참여 자격요건 판단', venue: '한국통신학회 하계종합학술발표회', year: '2022', category: '의료 NLP' },
+  { title: '임상시험 참여의 적격성 판독을 위한 NLP 기반 전문가 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2022', category: '의료 NLP' },
+  { title: '준지도학습 기반 LDL-콜레스테롤 예측의 정확도 개선', venue: 'ASK 학술발표대회 (한국정보처리학회)', year: '2022', category: '의료 AI' },
+  { title: 'U-net 기반 멜-스펙트로그램을 이용한 배전용 변압기의 배경 소리 제거', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2021', category: '음향 · 신호처리', first: true },
+  { title: '이상지질혈증 연관 인자를 활용한 얕은 학습 기반 HDL-콜레스테롤 예측', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2021', category: '의료 AI' },
+  { title: '고지혈증 진단의 기계학습 정확도 개선을 위한 중요 임상데이터 특징 선택', venue: '국내 학술대회', year: '2021', category: '의료 AI' },
+  { title: '소리 정보를 이용한 배전용 변압기의 이상 전압 탐지', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2020', category: '음향 · 신호처리', first: true },
+  { title: '딥러닝 기반 의료 설문 결측 데이터 보간', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2020', category: '의료 AI' },
 ];
 
 const STACK = ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas/NumPy', 'LSTM/GRU', 'CNN', 'U-Net', 'Ensemble', 'STFT', 'Mel-Spectrogram', 'Noise Filtering', 'LLM/RAG', 'LangChain', 'Vector DB', 'FastAPI', 'Git', 'SHAP Explainability'];
 
 // --- COMPONENTS ---
+
+const DomesticPapers = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-8">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between p-5 border-4 border-foreground font-black uppercase tracking-wider text-sm hover:bg-foreground hover:text-background transition-colors duration-200"
+        aria-expanded={open}
+        data-testid="button-domestic-papers"
+      >
+        <span>국내 논문 전체 목록 ({PAPERS_DOMESTIC.length}편)</span>
+        <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="border-4 border-t-0 border-foreground divide-y-2 divide-foreground/10">
+          {PAPERS_DOMESTIC.map((paper, i) => (
+            <div key={i} className="p-4 flex flex-col gap-1" data-testid={`domestic-paper-${i}`}>
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
+                <span className="bg-muted px-1.5 py-0.5">{paper.category}</span>
+                <span className="text-muted-foreground">{paper.venue} · {paper.year}</span>
+                {paper.first && <span className="text-accent">제1저자</span>}
+              </div>
+              <p className="font-bold text-sm leading-snug break-keep">{paper.title}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Marquee = ({ text, className = "" }: { text: string, className?: string }) => (
   <div className={`overflow-hidden whitespace-nowrap py-6 flex items-center ${className}`}>
@@ -378,19 +452,24 @@ export default function Home() {
               <div className="space-y-4">
                 {PAPERS_SCI.map((paper, i) => (
                   <div key={i} className="group p-6 border-4 border-foreground hover:bg-foreground hover:text-background transition-colors duration-300">
+                    <div className="flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-wider">
+                      <span className="bg-foreground text-background px-2 py-1 group-hover:bg-background group-hover:text-foreground">{paper.category}</span>
+                      <span className="text-muted-foreground">{paper.year}</span>
+                    </div>
                     <p className="font-bold text-lg leading-snug mb-3">
                       {paper.title}
                     </p>
+                    <p className="text-sm font-medium leading-relaxed text-foreground/70 group-hover:text-background/80 break-keep mb-4">
+                      {paper.summary}
+                    </p>
                     <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider group-hover:text-primary transition-colors">
                       <span className="bg-muted text-foreground px-2 py-1 group-hover:bg-primary group-hover:text-primary-foreground">{paper.journal}</span>
-                      {paper.note && <span className="text-accent">{paper.note}</span>}
+                      <span className={paper.note === '제1저자' ? 'text-accent' : 'text-muted-foreground'}>{paper.note}</span>
                     </div>
                   </div>
                 ))}
               </div>
-              <p className="mt-6 text-muted-foreground font-bold text-sm">
-                + 국내 논문 10편 이상 게재 (KCI 등)
-              </p>
+              <DomesticPapers />
             </div>
           </div>
 
