@@ -2,7 +2,7 @@ export default function ProjectTimeseries() {
   return (
     <div className="w-screen h-screen overflow-hidden relative bg-bg text-text font-body">
       <div className="absolute top-[6vh] left-[5vw] font-mono text-[1.5vw] font-bold tracking-widest uppercase text-muted">
-        Selected Work 04 / Time-Series Forecasting
+        Selected Work 05 / Time-Series Forecasting
       </div>
       <h2 className="absolute top-[11vh] left-[5vw] max-w-[70vw] font-display font-extrabold tracking-tight leading-[1.05] text-[4vw]">
         오측정 환경 시계열 예측 & 앙상블

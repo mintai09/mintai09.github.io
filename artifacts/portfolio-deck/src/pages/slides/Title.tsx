@@ -62,7 +62,7 @@ export default function Title() {
       </div>
 
       <div className="absolute bottom-[6vh] left-[5vw] font-mono text-[1.5vw] font-bold tracking-widest uppercase">
-        김민태 — 채용 발표 자료
+        김민태 — 포트폴리오
       </div>
     </div>
   );

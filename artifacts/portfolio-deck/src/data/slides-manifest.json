@@ -4,7 +4,7 @@
     "position": 1,
     "filepath": "src/pages/slides/Title.tsx",
     "title": "Mintai Kim",
-    "description": "타이틀 — 실전형 AI 연구자",
+    "description": "표지 — 실전형 AI 연구자",
     "speakerNotes": ""
   },
   {
@@ -16,16 +16,8 @@
     "speakerNotes": ""
   },
   {
-    "id": "a1b2c3d4-0003-4000-8000-000000000003",
-    "position": 3,
-    "filepath": "src/pages/slides/CareerArc.tsx",
-    "title": "Career Arc",
-    "description": "커리어 아크 — 음향에서 LLM까지",
-    "speakerNotes": ""
-  },
-  {
     "id": "a1b2c3d4-0004-4000-8000-000000000004",
-    "position": 4,
+    "position": 3,
     "filepath": "src/pages/slides/Metrics.tsx",
     "title": "By the Numbers",
     "description": "핵심 실적 수치",
@@ -33,18 +25,26 @@
   },
   {
     "id": "a1b2c3d4-0005-4000-8000-000000000005",
-    "position": 5,
+    "position": 4,
     "filepath": "src/pages/slides/ProjectVoice.tsx",
     "title": "로봇 카페 음성 주문",
-    "description": "대표 프로젝트 01",
+    "description": "Selected Work 01",
     "speakerNotes": ""
   },
   {
     "id": "a1b2c3d4-0006-4000-8000-000000000006",
-    "position": 6,
+    "position": 5,
     "filepath": "src/pages/slides/ProjectAicc.tsx",
     "title": "다국어 LLM AICC",
-    "description": "대표 프로젝트 02",
+    "description": "Selected Work 02",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0011-4000-8000-000000000011",
+    "position": 6,
+    "filepath": "src/pages/slides/ProjectMedical.tsx",
+    "title": "의료 LLM 질의응답",
+    "description": "Selected Work 03",
     "speakerNotes": ""
   },
   {
@@ -52,7 +52,7 @@
     "position": 7,
     "filepath": "src/pages/slides/ProjectAcoustic.tsx",
     "title": "변압기 음향 진단",
-    "description": "대표 프로젝트 03",
+    "description": "Selected Work 04",
     "speakerNotes": ""
   },
   {
@@ -60,23 +60,47 @@
     "position": 8,
     "filepath": "src/pages/slides/ProjectTimeseries.tsx",
     "title": "시계열 예측 & 앙상블",
-    "description": "대표 프로젝트 04",
+    "description": "Selected Work 05",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0012-4000-8000-000000000012",
+    "position": 9,
+    "filepath": "src/pages/slides/Approach.tsx",
+    "title": "Approach",
+    "description": "엔드투엔드 AI 파이프라인 접근",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0013-4000-8000-000000000013",
+    "position": 10,
+    "filepath": "src/pages/slides/Experience.tsx",
+    "title": "Experience",
+    "description": "경력 — 학부연구원부터 AI Researcher까지",
     "speakerNotes": ""
   },
   {
     "id": "a1b2c3d4-0009-4000-8000-000000000009",
-    "position": 9,
+    "position": 11,
     "filepath": "src/pages/slides/Papers.tsx",
     "title": "논문과 수상",
     "description": "SCI 4편, 국내 12편, 주요 수상",
     "speakerNotes": ""
   },
   {
+    "id": "a1b2c3d4-0014-4000-8000-000000000014",
+    "position": 12,
+    "filepath": "src/pages/slides/Stack.tsx",
+    "title": "Tech Stack",
+    "description": "기술 스택",
+    "speakerNotes": ""
+  },
+  {
     "id": "a1b2c3d4-0010-4000-8000-000000000010",
-    "position": 10,
+    "position": 13,
     "filepath": "src/pages/slides/Closing.tsx",
-    "title": "Approach & Closing",
-    "description": "접근 방식과 마무리",
+    "title": "Contact",
+    "description": "연락처 및 마무리",
     "speakerNotes": ""
   }
 ]

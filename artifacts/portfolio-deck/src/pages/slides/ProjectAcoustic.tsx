@@ -2,7 +2,7 @@ export default function ProjectAcoustic() {
   return (
     <div className="w-screen h-screen overflow-hidden relative bg-text text-bg font-body">
       <div className="absolute top-[6vh] left-[5vw] font-mono text-[1.5vw] font-bold tracking-widest uppercase text-bg/60">
-        Selected Work 03 / Signal Processing
+        Selected Work 04 / Signal Processing
       </div>
       <h2 className="absolute top-[11vh] left-[5vw] max-w-[70vw] font-display font-extrabold tracking-tight leading-[1.05] text-[4vw]">
         소음 환경 변압기 음향 진단

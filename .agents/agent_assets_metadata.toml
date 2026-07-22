@@ -12,3 +12,9 @@ id = "4r_cumqgZpoufBaaVeDzE"
 uri = "file://.local/outputs/------------.pptx"
 type = "slides"
 title = "김민태 포트폴리오 발표 (PPTX)"
+
+[[outputs]]
+id = "GGwL0CoeQEZSQArB0MDOU"
+uri = "file://.local/outputs/---------.pptx"
+type = "slides"
+title = "김민태 포트폴리오 (PPTX)"
