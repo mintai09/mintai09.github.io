@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import profileImg from '@/assets/profile.jpg';
-import { ExternalLink, Github, Mail, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
+import { ExternalLink, Github, Mail, Phone, Instagram, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
 import ProjectGraphic, { type MotifKind } from '@/components/ProjectGraphic';
 
@@ -206,11 +206,27 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-hidden selection:bg-primary selection:text-white">
       
       {/* HEADER */}
-      <header className="fixed top-0 w-full z-50 mix-blend-difference text-white p-6 md:p-8 flex justify-between items-start pointer-events-none">
-        <div className="font-bold tracking-tight text-xl">MINTAI.KIM</div>
-        <div className="text-right text-sm md:text-base hidden md:block">
-          <p>AI RESEARCHER</p>
-          <p>DEEP LEARNING ENG.</p>
+      <header className="fixed top-0 w-full z-50 mix-blend-difference text-white p-6 md:p-8 flex justify-between items-start pointer-events-none gap-4">
+        <div className="font-bold tracking-tight text-xl shrink-0">MINTAI.KIM</div>
+        <div className="flex flex-col items-end gap-2">
+          <nav className="pointer-events-auto flex flex-wrap justify-end items-center gap-x-4 gap-y-1 font-mono text-xs md:text-sm font-bold uppercase tracking-wider" aria-label="연락처">
+            <a href="mailto:mintai09@gmail.com" aria-label="이메일 mintai09@gmail.com" className="flex items-center gap-1.5 p-1.5 sm:p-0 -m-1.5 sm:m-0 hover:underline underline-offset-4" data-testid="link-header-email">
+              <Mail size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">mintai09@gmail.com</span>
+            </a>
+            <a href="tel:+821075977501" aria-label="전화 010-7597-7501" className="flex items-center gap-1.5 p-1.5 sm:p-0 -m-1.5 sm:m-0 hover:underline underline-offset-4" data-testid="link-header-phone">
+              <Phone size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">010-7597-7501</span>
+            </a>
+            <a href="https://github.com/mintai09" target="_blank" rel="noopener noreferrer" aria-label="깃허브 프로필" className="flex items-center gap-1.5 p-1.5 sm:p-0 -m-1.5 sm:m-0 hover:underline underline-offset-4" data-testid="link-header-github">
+              <Github size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">GitHub</span>
+            </a>
+            <a href="https://www.instagram.com/min___tai/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 프로필" className="flex items-center gap-1.5 p-1.5 sm:p-0 -m-1.5 sm:m-0 hover:underline underline-offset-4" data-testid="link-header-instagram">
+              <Instagram size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">Instagram</span>
+            </a>
+          </nav>
+          <div className="text-right text-sm md:text-base hidden md:block">
+            <p>AI RESEARCHER</p>
+            <p>DEEP LEARNING ENG.</p>
+          </div>
         </div>
       </header>
 
