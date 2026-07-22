@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import HeroGraphic from '@/components/HeroGraphic';
+import React, { useState } from 'react';
+import profileImg from '@/assets/profile.jpg';
 import { ExternalLink, Github, Mail, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
 
@@ -190,42 +189,7 @@ const DomesticPapers = () => {
   );
 };
 
-const Marquee = ({ text, className = "" }: { text: string, className?: string }) => {
-  const reduceMotion = useReducedMotion();
-  return (
-  <div className={`overflow-hidden whitespace-nowrap py-6 flex items-center ${className}`}>
-    <motion.div
-      initial={{ x: "0%" }}
-      animate={reduceMotion ? { x: "0%" } : { x: "-50%" }}
-      transition={{ ease: "linear", duration: 80, repeat: Infinity }}
-      className="flex space-x-8 text-5xl md:text-8xl font-black uppercase tracking-tighter"
-    >
-      {[...Array(6)].map((_, i) => (
-        <span key={i} className="flex items-center space-x-8">
-          <span>{text}</span>
-          <span className="text-transparent" style={{ WebkitTextStroke: '2px currentColor' }}>*</span>
-        </span>
-      ))}
-    </motion.div>
-  </div>
-  );
-};
-
 export default function Home() {
-  const { scrollYProgress } = useScroll();
-  const reduceMotion = useReducedMotion();
-  const yImage = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '15%']);
-
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden selection:bg-primary selection:text-white">
       
@@ -260,21 +224,22 @@ export default function Home() {
             <FadeIn delay={0.6} className="absolute inset-0 w-full h-full">
               <div className="w-full h-full relative group">
                 <div className="absolute inset-0 bg-primary translate-x-4 translate-y-4 border-4 border-foreground transition-transform duration-300 group-hover:translate-x-6 group-hover:translate-y-6" />
-                <motion.div style={{ y: yImage }} className="absolute inset-0 w-full h-full border-4 border-foreground overflow-hidden bg-muted">
-                  <HeroGraphic />
-                </motion.div>
+                <div className="absolute inset-0 w-full h-full border-4 border-foreground overflow-hidden bg-muted">
+                  <img
+                    src={profileImg}
+                    alt="김민태 프로필 사진"
+                    className="w-full h-full object-cover"
+                    data-testid="img-profile"
+                  />
+                </div>
               </div>
             </FadeIn>
           </div>
         </div>
 
-        <motion.div 
-          animate={reduceMotion ? { y: 0 } : { y: [0, 8, 0] }} 
-          transition={{ repeat: Infinity, duration: 3 }}
-          className="absolute bottom-8 left-6 md:left-12 flex items-center gap-2 font-bold uppercase text-sm"
-        >
+        <div className="absolute bottom-8 left-6 md:left-12 flex items-center gap-2 font-bold uppercase text-sm">
           <ArrowDown size={16} /> Scroll to explore
-        </motion.div>
+        </div>
       </section>
 
       {/* PHILOSOPHY SECTION */}
@@ -310,8 +275,17 @@ export default function Home() {
           </StaggerContainer>
         </div>
 
-        <div className="border-y-8 border-foreground bg-accent text-accent-foreground">
-          <Marquee text={KEYWORDS.join(" • ")} />
+        <div className="border-y-8 border-foreground bg-accent text-accent-foreground px-6 md:px-12 py-8">
+          <ul aria-label="핵심 키워드" className="flex flex-wrap items-center gap-x-8 gap-y-4 text-3xl md:text-6xl font-black uppercase tracking-tighter">
+            {KEYWORDS.map((kw, i) => (
+              <React.Fragment key={i}>
+                <li>{kw}</li>
+                {i < KEYWORDS.length - 1 && (
+                  <li aria-hidden="true" className="text-transparent" style={{ WebkitTextStroke: '2px currentColor' }}>*</li>
+                )}
+              </React.Fragment>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -508,29 +482,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TECH STACK MARQUEE */}
-      <section className="border-b-8 border-foreground py-12 bg-background">
-        <div className="overflow-hidden whitespace-nowrap flex items-center">
-          <motion.div
-            initial={{ x: "0%" }}
-            animate={reduceMotion ? { x: "0%" } : { x: "-50%" }}
-            transition={{ ease: "linear", duration: 90, repeat: Infinity }}
-            className="flex space-x-4 text-2xl md:text-4xl font-bold uppercase"
-          >
-            {[...Array(3)].map((_, i) => (
-              <span key={i} className="flex items-center space-x-4">
-                {STACK.map((tech, j) => (
-                  <React.Fragment key={j}>
-                    <span className="border-2 border-foreground px-4 py-2 hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">
-                      {tech}
-                    </span>
-                    {j < STACK.length - 1 && <span className="text-accent">•</span>}
-                  </React.Fragment>
-                ))}
-                <span className="text-accent">•</span>
-              </span>
-            ))}
-          </motion.div>
+      {/* TECH STACK */}
+      <section className="border-b-8 border-foreground py-12 px-6 md:px-12 bg-background">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-3 md:gap-4 text-lg md:text-2xl font-bold uppercase">
+          {STACK.map((tech, j) => (
+            <span
+              key={j}
+              className="border-2 border-foreground px-4 py-2 hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
+            >
+              {tech}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -566,23 +528,6 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* CUSTOM CURSOR (Optional subtle touch for desktop) */}
-      <motion.div 
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-primary pointer-events-none z-[100] hidden md:block mix-blend-difference"
-        animate={{ 
-          x: mousePos.x - 16, 
-          y: mousePos.y - 16,
-        }}
-        transition={{ type: "spring", stiffness: 500, damping: 28, mass: 1 }}
-      />
-      <motion.div 
-        className="fixed top-0 left-0 w-2 h-2 bg-accent rounded-full pointer-events-none z-[100] hidden md:block"
-        animate={{ 
-          x: mousePos.x - 4, 
-          y: mousePos.y - 4,
-        }}
-        transition={{ type: "spring", stiffness: 1000, damping: 40, mass: 0.1 }}
-      />
     </div>
   );
 }
