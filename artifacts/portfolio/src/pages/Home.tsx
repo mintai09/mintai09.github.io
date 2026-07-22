@@ -96,6 +96,7 @@ const PAPERS_SCI = [
     note: '제1저자',
     category: '음향 · 신호처리',
     summary: '실환경 소음 속에서 변압기의 음향 신호만으로 이상 전압 상태를 분류. 멜-스펙트로그램 변환과 U-Net 기반 노이즈 억제, CNN 분류를 결합해 다양한 소음 환경에서도 94% 이상의 분류 정확도를 달성.',
+    doi: 'https://doi.org/10.3390/s22031248',
   },
   {
     title: 'Time Series Prediction Methodology and Ensemble Model Using Real-World Data',
@@ -104,6 +105,7 @@ const PAPERS_SCI = [
     note: '제1저자',
     category: '시계열 예측',
     summary: 'IoT 환경의 실측 전력 데이터를 대상으로 한 시계열 예측 방법론. 전통 기법과 딥러닝 모델을 결합한 앙상블 설계로 소규모 부하의 큰 변동성에도 안정적인 장기 예측 성능을 확보.',
+    doi: 'https://doi.org/10.3390/electronics12132811',
   },
   {
     title: 'Deep-Learning-Based Natural Ventilation Rate Prediction with Auxiliary Data in Mismeasurement Sensing Environments',
@@ -112,6 +114,7 @@ const PAPERS_SCI = [
     note: '공동저자',
     category: '시계열 예측',
     summary: '센서 오측정이 발생하는 환경에서 차압·바람·온습도 등 IoT 데이터를 이용한 자연환기량 예측. 보조 데이터(Auxiliary Data)를 활용해 오측정 구간에서도 신뢰도 높은 예측을 유지.',
+    doi: 'https://doi.org/10.3390/electronics12153294',
   },
   {
     title: 'Augmenting Knowledge for Individual NVR Prediction in Different Spatial and Temporal Cross-Building Environments',
@@ -120,11 +123,12 @@ const PAPERS_SCI = [
     note: '제1저자',
     category: '일반화 · 도메인 적응',
     summary: '공간·시간이 다른 건물 간(Cross-Building) 환경에서 자연환기량 예측 모델의 지식 공유 방법을 연구. 전이학습과 앙상블 기반 지식 증강으로 개별 건물 환경에 맞는 일반화 성능을 개선.',
+    doi: 'https://doi.org/10.3390/electronics13152901',
   },
 ];
 
 const PAPERS_DOMESTIC = [
-  { title: '빠른 응답을 위한 규칙 기반 무인 커피 음성 주문 시스템', venue: 'KIISE Transactions on Computing Practices (KCI)', year: '2025', category: '음성 주문 시스템' },
+  { title: '빠른 응답을 위한 규칙 기반 무인 커피 음성 주문 시스템', venue: 'KIISE Transactions on Computing Practices (KCI)', year: '2025', category: '음성 주문 시스템', doi: 'https://doi.org/10.5626/ktcp.2025.31.4.172' },
   { title: '드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2024', category: '음성 주문 시스템' },
   { title: '잡음에 강한 딥러닝 모델을 적용한 음향 신호를 이용한 변압기의 이상전압 상태 분류', venue: '상명대학교 석사학위논문', year: '2024', category: '음향 · 신호처리' },
   { title: '임베디드 환경에서 딥러닝 기반 디지털 헬스케어 시스템의 성능 비교: Jetson TX2 NX와 Raspberry Pi 4', venue: '한국정보기술학회 추계 종합학술대회', year: '2023', category: '의료 AI' },
@@ -164,7 +168,20 @@ const DomesticPapers = () => {
                 <span className="text-muted-foreground">{paper.venue} · {paper.year}</span>
                 {paper.first && <span className="text-accent">제1저자</span>}
               </div>
-              <p className="font-bold text-sm leading-snug break-keep">{paper.title}</p>
+              {paper.doi ? (
+                <a
+                  href={paper.doi}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-sm leading-snug break-keep inline-flex items-start gap-1.5 hover:text-primary hover:underline transition-colors"
+                  data-testid={`link-domestic-paper-${i}`}
+                >
+                  {paper.title}
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                </a>
+              ) : (
+                <p className="font-bold text-sm leading-snug break-keep">{paper.title}</p>
+              )}
             </div>
           ))}
         </div>
@@ -454,7 +471,14 @@ export default function Home() {
               </h3>
               <div className="space-y-4">
                 {PAPERS_SCI.map((paper, i) => (
-                  <div key={i} className="group p-6 border-4 border-foreground hover:bg-foreground hover:text-background transition-colors duration-300">
+                  <a
+                    key={i}
+                    href={paper.doi}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block p-6 border-4 border-foreground hover:bg-foreground hover:text-background transition-colors duration-300 cursor-pointer"
+                    data-testid={`link-sci-paper-${i}`}
+                  >
                     <div className="flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-wider">
                       <span className="bg-foreground text-background px-2 py-1 group-hover:bg-background group-hover:text-foreground">{paper.category}</span>
                       <span className="text-muted-foreground">{paper.year}</span>
@@ -465,11 +489,16 @@ export default function Home() {
                     <p className="text-sm font-medium leading-relaxed text-foreground/70 group-hover:text-background/80 break-keep mb-4">
                       {paper.summary}
                     </p>
-                    <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider group-hover:text-primary transition-colors">
-                      <span className="bg-muted text-foreground px-2 py-1 group-hover:bg-primary group-hover:text-primary-foreground">{paper.journal}</span>
-                      <span className={paper.note === '제1저자' ? 'text-accent' : 'text-muted-foreground'}>{paper.note}</span>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider group-hover:text-primary transition-colors">
+                        <span className="bg-muted text-foreground px-2 py-1 group-hover:bg-primary group-hover:text-primary-foreground">{paper.journal}</span>
+                        <span className={paper.note === '제1저자' ? 'text-accent' : 'text-muted-foreground'}>{paper.note}</span>
+                      </div>
+                      <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-background shrink-0">
+                        DOI <ExternalLink className="w-3.5 h-3.5" />
+                      </span>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
               <DomesticPapers />
