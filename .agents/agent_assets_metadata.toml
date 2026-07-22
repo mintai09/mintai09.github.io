@@ -48,3 +48,9 @@ id = "aIWX_nfVtCfnef3ggEEmK"
 uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EB%A7%9E%EC%B6%A4/AI%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85_%EA%B8%B0%EC%97%85%EC%9A%A9.docx"
 type = "word_document"
 title = "자기소개서 — AI 스타트업용"
+
+[[outputs]]
+id = "m6gzWhE6oWssa3m0xbkQO"
+uri = "file://.agents/outputs/portfolio-pdf/%EA%B9%80%EB%AF%BC%ED%83%9C_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4.pdf"
+type = "pdf"
+title = "김민태 포트폴리오 소개 PDF (6페이지)"

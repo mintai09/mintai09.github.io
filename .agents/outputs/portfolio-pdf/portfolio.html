@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0044ff; --orange: #ff5227; --paper: #f5f4f0; --ink: #17171a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { font-family: 'Noto Sans KR', sans-serif; color: var(--ink); }
+  .en { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; }
+  .mono { font-family: 'Space Mono', 'Noto Sans KR', monospace; }
+  @page { size: A4; margin: 0; }
+  .page { width: 210mm; height: 297mm; background: var(--paper); overflow: hidden; page-break-after: always; position: relative; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .pad { padding: 16mm; }
+  .footer { position: absolute; bottom: 8mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  h2.section { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 34pt; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 8mm; }
+  h2.section .dot { color: var(--blue); }
+  .tag { display: inline-block; background: var(--ink); color: var(--paper); font-size: 8pt; font-weight: 700; padding: 1mm 2.5mm; margin: 0 1mm 1mm 0; }
+  .keep { word-break: keep-all; }
+
+  /* COVER */
+  .cover { background: var(--paper); }
+  .cover .topbar { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 4px solid var(--ink); padding-bottom: 5mm; }
+  .cover .name-block { margin-top: 22mm; }
+  .cover h1 { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 92pt; line-height: .85; font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; }
+  .cover .tagline { margin-top: 14mm; font-size: 19pt; font-weight: 700; line-height: 1.45; }
+  .cover .hl { color: var(--blue); background: rgba(0,68,255,.09); padding: 0 2mm; }
+  .cover .kw { margin-top: 16mm; border-top: 6px solid var(--ink); border-bottom: 6px solid var(--ink); background: var(--orange); color: var(--ink); padding: 5mm 0; font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-weight: 800; font-size: 15.5pt; text-transform: uppercase; letter-spacing: -0.02em; text-align: center; }
+  .cover .contact { margin-top: 12mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 10pt; font-weight: 700; }
+  .cover .contact b { color: var(--blue); margin-right: 2mm; }
+
+  /* METRICS */
+  .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-bottom: 12mm; }
+  .metric { border-left: 4px solid var(--blue); padding-left: 4mm; }
+  .metric .v { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 30pt; font-weight: 800; }
+  .metric .l { font-size: 10.5pt; font-weight: 700; margin-top: 1mm; }
+  .metric .s { font-size: 8pt; color: #666; }
+  .philo { background: var(--ink); color: var(--paper); padding: 12mm; margin-bottom: 12mm; }
+  .philo h3 { font-size: 20pt; font-weight: 900; line-height: 1.35; }
+  .philo .a { color: var(--orange); } .philo .b { color: #6f9bff; }
+  .philo p { margin-top: 6mm; font-size: 11pt; color: #c9c8c4; line-height: 1.6; }
+  .approach { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .approach .card { border: 3px solid var(--ink); background: var(--blue); color: #fff; padding: 8mm; }
+  .approach .card:last-child { background: var(--orange); color: var(--ink); }
+  .approach h4 { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 14pt; font-weight: 800; margin-bottom: 3mm; }
+  .approach p { font-size: 9.5pt; line-height: 1.6; font-weight: 500; }
+
+  /* PROJECT CARDS */
+  .proj { border: 3px solid var(--ink); background: #fff; padding: 7mm 8mm; margin-bottom: 7mm; position: relative; box-shadow: 3mm 3mm 0 var(--shadow, var(--blue)); margin-right: 3mm; }
+  .proj .num { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 22pt; font-weight: 800; color: rgba(23,23,26,.18); position: absolute; top: 4mm; right: 6mm; }
+  .proj h3 { font-size: 14.5pt; font-weight: 900; line-height: 1.25; padding-right: 18mm; }
+  .proj .sub { color: var(--blue); font-weight: 700; font-size: 10pt; margin: 1mm 0 3mm; }
+  .proj .desc { font-size: 9.5pt; line-height: 1.55; margin-bottom: 3.5mm; }
+  .proj .row { display: flex; gap: 8mm; }
+  .proj .col { flex: 1; }
+  .proj h5 { font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: #777; border-bottom: 1.5px solid rgba(23,23,26,.15); padding-bottom: 1mm; margin-bottom: 2mm; }
+  .proj ul { list-style: none; }
+  .proj li { font-size: 9pt; font-weight: 700; line-height: 1.5; padding-left: 4mm; position: relative; }
+  .proj li::before { content: "→"; position: absolute; left: 0; color: var(--orange); }
+  .proj .role { font-size: 9pt; font-weight: 700; margin-bottom: 2mm; }
+
+  /* EXPERIENCE */
+  .xp { border-left: 4px solid var(--ink); padding-left: 7mm; margin-left: 2mm; }
+  .xp .item { position: relative; padding-bottom: 8mm; }
+  .xp .item::before { content: ""; position: absolute; left: calc(-7mm - 2mm - 4px); top: 1.5mm; width: 3.5mm; height: 3.5mm; background: var(--orange); border: 2.5px solid var(--ink); }
+  .xp .period { font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 8.5pt; font-weight: 700; color: #777; text-transform: uppercase; }
+  .xp h3 { font-size: 13pt; font-weight: 900; margin-top: 1mm; }
+  .xp h3 span { color: var(--blue); }
+  .xp p { font-size: 9.5pt; line-height: 1.6; margin-top: 1.5mm; color: #3a3a3e; }
+  .award-list { list-style: none; margin-top: 4mm; }
+  .award-list li { display: flex; justify-content: space-between; font-weight: 700; font-size: 10.5pt; border-bottom: 1.5px solid rgba(23,23,26,.12); padding: 2.5mm 0; }
+  .award-list .yr { color: #888; font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 9pt; }
+
+  /* PAPERS */
+  .paper { border: 2.5px solid var(--ink); background: #fff; padding: 5mm 6mm; margin-bottom: 4mm; }
+  .paper .meta { font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; margin-bottom: 1.5mm; }
+  .paper .meta .cat { background: var(--ink); color: var(--paper); padding: .5mm 2mm; margin-right: 2mm; }
+  .paper .meta .fa { color: var(--orange); }
+  .paper h4 { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 10.5pt; font-weight: 700; line-height: 1.35; }
+  .paper p { font-size: 8.5pt; line-height: 1.5; color: #444; margin-top: 1.5mm; }
+  .dom-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  .dom-table td { border-bottom: 1.5px solid rgba(23,23,26,.12); padding: 1.8mm 1mm; vertical-align: top; }
+  .dom-table .yr { font-family: 'Space Mono', 'Noto Sans KR', monospace; font-weight: 700; color: #888; width: 10mm; }
+  .dom-table .t { font-weight: 700; line-height: 1.4; }
+  .dom-table .v { color: #777; width: 52mm; }
+
+  /* FINAL */
+  .final { background: var(--ink); color: var(--paper); }
+  .final h2 { font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif; font-size: 40pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1.0; }
+  .final .accent { color: var(--orange); }
+  .qr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 14mm; }
+  .qr-card { border: 3px solid var(--paper); padding: 8mm; text-align: center; }
+  .qr-card.blue { background: var(--blue); }
+  .qr-card img { width: 34mm; height: 34mm; background: #fff; padding: 2mm; }
+  .qr-card .label { font-family: 'Space Mono', 'Noto Sans KR', monospace; font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: .08em; margin-top: 4mm; }
+  .qr-card .url { font-size: 8.5pt; margin-top: 1mm; color: rgba(245,244,240,.75); }
+  .final .contact { margin-top: 14mm; font-family: 'Space Mono', 'Noto Sans KR', monospace; font-size: 10.5pt; font-weight: 700; line-height: 2; }
+  .final .contact b { color: var(--orange); display: inline-block; width: 30mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 · COVER -->
+<div class="page cover">
+  <div class="pad" style="flex:1; display:flex; flex-direction:column;">
+    <div class="topbar">
+      <div class="en" style="font-weight:800; font-size:14pt;">MINTAI.KIM</div>
+      <div class="mono" style="font-size:9pt; font-weight:700; text-align:right;">AI RESEARCHER<br>DEEP LEARNING ENG.</div>
+    </div>
+    <div class="name-block">
+      <h1>Mintai<br>Kim</h1>
+      <p class="tagline keep">논문에 머무르지 않고<br><span class="hl">실제로 동작하는</span> AI 서비스를 만드는<br>실전형 연구자.</p>
+    </div>
+    <div class="kw">LLM * Voice AI * Time-Series * Medical AI * Signal Processing</div>
+    <div class="contact">
+      <div><b>EMAIL</b> mintai09@gmail.com</div>
+      <div><b>PHONE</b> 010-7597-7501</div>
+      <div><b>GITHUB</b> github.com/mintai09</div>
+      <div><b>WEB</b> mintai09.github.io</div>
+    </div>
+  </div>
+  <div class="footer"><span>김민태 · 포트폴리오</span><span>01 / 06</span></div>
+</div>
+
+<!-- PAGE 2 · AT A GLANCE -->
+<div class="page">
+  <div class="pad">
+    <h2 class="section">At a Glance<span class="dot">.</span></h2>
+    <div class="metric-grid">
+      <div class="metric"><div class="v">6년+</div><div class="l">연구 경력</div></div>
+      <div class="metric"><div class="v">4편</div><div class="l">SCI(E) 논문</div><div class="s">제1저자 3편</div></div>
+      <div class="metric"><div class="v">12편</div><div class="l">국내 논문</div><div class="s">KCI · 학회 · 학위논문</div></div>
+      <div class="metric"><div class="v">6개</div><div class="l">참여 국가과제</div></div>
+    </div>
+    <div class="philo">
+      <div class="mono" style="font-size:8.5pt; letter-spacing:.12em; text-transform:uppercase; color:#8a8a8e; margin-bottom:4mm;">Philosophy</div>
+      <h3 class="keep">"데이터는 <span class="a">깨끗하지 않다</span>,<br>센서는 <span class="b">완벽하지 않다</span>,<br>환경은 <span class="a">고정되지 않는다</span>"</h3>
+      <p class="keep">현실의 불확실성을 회피하지 않습니다. 통제된 랩 환경을 넘어, 변수가 가득한 실제 환경에서도 강건하게(Robust) 동작하는 AI 아키텍처를 설계합니다.</p>
+    </div>
+    <div class="approach">
+      <div class="card">
+        <h4>LLM as an Agent</h4>
+        <p class="keep">LLM을 단독 모델이 아닌 Rule, Workflow, Backend API와 결합한 Agent 구조로 설계합니다. 응답 품질, 실시간성, 비용 효율, 장애 대응까지 고려한 현실적인 시스템을 구축합니다.</p>
+      </div>
+      <div class="card">
+        <h4>Robust Pipeline</h4>
+        <p class="keep">원시 신호부터 전처리, 노이즈 복원, 예측, SHAP 해석과 Cross-domain 일반화까지. 전체 AI 파이프라인을 처음부터 끝까지 직접 설계하고 검증합니다.</p>
+      </div>
+    </div>
+    <div style="margin-top:10mm;">
+      <h5 class="mono" style="font-size:8pt; letter-spacing:.1em; text-transform:uppercase; color:#777; margin-bottom:3mm;">Tech Stack</h5>
+      <div>
+        <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span><span class="tag">Pandas/NumPy</span><span class="tag">LSTM/GRU</span><span class="tag">CNN</span><span class="tag">U-Net</span><span class="tag">Ensemble</span><span class="tag">STFT</span><span class="tag">Mel-Spectrogram</span><span class="tag">Noise Filtering</span><span class="tag">LLM/RAG</span><span class="tag">LangChain</span><span class="tag">Vector DB</span><span class="tag">FastAPI</span><span class="tag">Git</span><span class="tag">SHAP</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>김민태 · 포트폴리오</span><span>02 / 06</span></div>
+</div>
+
+<!-- PAGE 3 · PROJECTS 1-3 -->
+<div class="page">
+  <div class="pad">
+    <h2 class="section">Selected Work<span class="dot">.</span></h2>
+    <div class="proj" style="--shadow:#0044ff;">
+      <div class="num">01</div>
+      <h3 class="keep">무인 드라이브 스루 로봇 카페 음성 주문</h3>
+      <div class="sub">초거대 AI 결합</div>
+      <p class="desc keep">차량 내 자연어 주문을 AI가 인지하여 메뉴/옵션을 확정하고 로봇에 전달하는 시스템. 소음 환경 대응을 위한 HotWord 트리거로 불필요한 LLM 호출을 최소화.</p>
+      <div class="row">
+        <div class="col"><h5>Key Results</h5><ul><li>평균 응답 2초 이내</li><li>주문 인식 정확도 90%+</li><li>KCI 논문 및 언론 보도</li></ul></div>
+        <div class="col"><h5>Role & Tech</h5><div class="role keep">기획부터 아키텍처, 구현 전 과정 담당</div><span class="tag">ChatGPT</span><span class="tag">HotWord</span><span class="tag">Google TTS</span></div>
+      </div>
+    </div>
+    <div class="proj" style="--shadow:#ff5227;">
+      <div class="num">02</div>
+      <h3 class="keep">다국어 LLM AICC "소리소리"</h3>
+      <div class="sub">외국인 근로자 금융 처리</div>
+      <p class="desc keep">다국어 LLM 기반 의도 분석과 RAG 지식 검색을 활용한 Agent 단위 업무 흐름(인증·조회·처리) 자동화.</p>
+      <div class="row">
+        <div class="col"><h5>Key Results</h5><ul><li>응답 지연 75% 단축</li><li>서울시장상 수상 (SeSac 해커톤)</li></ul></div>
+        <div class="col"><h5>Role & Tech</h5><div class="role keep">시스템 아키텍처 설계 및 파이프라인 구현</div><span class="tag">LLM Intent</span><span class="tag">RAG</span><span class="tag">Agent Workflow</span></div>
+      </div>
+    </div>
+    <div class="proj" style="--shadow:#17171a;">
+      <div class="num">03</div>
+      <h3 class="keep">의료 LLM 질의응답 시스템</h3>
+      <div class="sub">Synerin AI Research</div>
+      <p class="desc keep">환각(Hallucination) 현상을 감소시키기 위한 Retrieval 우선 설계 적용. 임상 의료진을 위한 높은 신뢰도의 응답 제공.</p>
+      <div class="row">
+        <div class="col"><h5>Key Results</h5><ul><li>응답 신뢰도 대폭 향상</li><li>실시간 API 서빙</li></ul></div>
+        <div class="col"><h5>Role & Tech</h5><div class="role keep">의료 지식 RAG 파이프라인 설계</div><span class="tag">LangChain</span><span class="tag">Vector DB</span><span class="tag">FastAPI</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>김민태 · 포트폴리오</span><span>03 / 06</span></div>
+</div>
+
+<!-- PAGE 4 · PROJECTS 4-5 + EXPERIENCE -->
+<div class="page">
+  <div class="pad">
+    <div class="proj" style="--shadow:#0044ff;">
+      <div class="num">04</div>
+      <h3 class="keep">소음 환경 변압기 음향 진단</h3>
+      <div class="sub">실환경 노이즈에 강건한 신호처리 딥러닝</div>
+      <p class="desc keep">실제 소음이 섞인 변압기 음향 신호에서 이상 전압을 진단. Mel-Spectrogram 변환, U-Net 노이즈 억제, CNN 분류로 이어지는 파이프라인을 실측 테스트베드에서 검증.</p>
+      <div class="row">
+        <div class="col"><h5>Key Results</h5><ul><li>소음 환경 94%+ 분류 정확도</li><li>SCI 제1저자 논문 (Sensors)</li></ul></div>
+        <div class="col"><h5>Role & Tech</h5><div class="role keep">파이프라인 전체 설계 및 실험</div><span class="tag">PyTorch</span><span class="tag">U-Net</span><span class="tag">CNN</span><span class="tag">Mel-Spectrogram</span></div>
+      </div>
+    </div>
+    <div class="proj" style="--shadow:#ff5227;">
+      <div class="num">05</div>
+      <h3 class="keep">시계열 예측 & 앙상블</h3>
+      <div class="sub">오측정(Mismeasurement) 환경 대응</div>
+      <p class="desc keep">LSTM/GRU 기반 모델에 보조 데이터와 Bagging Ensemble 기법을 적용하여 현실 환경의 결측치 및 오측정에 강건한 모델 개발.</p>
+      <div class="row">
+        <div class="col"><h5>Key Results</h5><ul><li>정확도 25% 개선</li><li>실환경 장기 예측 98%+ 정확도</li><li>SCI 3편 게재 (Electronics, 제1저자 2편)</li></ul></div>
+        <div class="col"><h5>Role & Tech</h5><div class="role keep">알고리즘 연구 및 모델 고도화</div><span class="tag">LSTM/GRU</span><span class="tag">Bagging Ensemble</span><span class="tag">SHAP</span></div>
+      </div>
+    </div>
+
+    <h2 class="section" style="font-size:24pt; margin-top:10mm;">Experience<span class="dot">.</span></h2>
+    <div class="xp">
+      <div class="item">
+        <div class="period">2024.06 – 2024.11</div>
+        <h3>AI Researcher <span>@ Synerin</span></h3>
+        <p class="keep">LLM 기반 의료 질의응답(RAG) 시스템 연구, 디지털 헬스케어 임베디드 모델 개발</p>
+      </div>
+      <div class="item">
+        <div class="period">2022.03 – 2024.06</div>
+        <h3>석사연구원 <span>@ 상명대학교</span></h3>
+        <p class="keep">무인 로봇 카페 음성 주문 시스템 설계·구현, 시계열 기반 자연환기 예측 연구 — SCI 3편 (제1저자 2편)</p>
+      </div>
+      <div class="item" style="padding-bottom:0;">
+        <div class="period">2018.03 – 2022.02</div>
+        <h3>학부연구원 <span>@ 상명대학교</span></h3>
+        <p class="keep">변압기 음향 진단 연구(SCI 제1저자, Sensors), 임상시험 NLP·의료 데이터 분석, 추천 시스템 개발</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>김민태 · 포트폴리오</span><span>04 / 06</span></div>
+</div>
+
+<!-- PAGE 5 · PAPERS -->
+<div class="page">
+  <div class="pad">
+    <h2 class="section">Papers & Awards<span class="dot">.</span></h2>
+    <h5 class="mono" style="font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; color:#777; margin-bottom:3mm;">SCI(E) — 4편</h5>
+    <div class="paper">
+      <div class="meta"><span class="cat">음향 · 신호처리</span>Sensors · 2022 · <span class="fa">제1저자</span></div>
+      <h4>Power Transformer Voltages Classification with Acoustic Signal in Various Noisy Environments</h4>
+      <p class="keep">실환경 소음 속 변압기 음향 신호만으로 이상 전압 상태를 분류. U-Net 노이즈 억제와 CNN 분류를 결합해 94% 이상의 정확도 달성.</p>
+    </div>
+    <div class="paper">
+      <div class="meta"><span class="cat">시계열 예측</span>Electronics · 2023 · <span class="fa">제1저자</span></div>
+      <h4>Time Series Prediction Methodology and Ensemble Model Using Real-World Data</h4>
+      <p class="keep">실측 전력 데이터 대상 시계열 예측 방법론. 전통 기법과 딥러닝의 앙상블 설계로 큰 변동성에도 안정적인 장기 예측 성능 확보.</p>
+    </div>
+    <div class="paper">
+      <div class="meta"><span class="cat">시계열 예측</span>Electronics · 2023 · 공동저자</div>
+      <h4>Deep-Learning-Based Natural Ventilation Rate Prediction with Auxiliary Data in Mismeasurement Sensing Environments</h4>
+      <p class="keep">센서 오측정 환경에서 보조 데이터를 활용해 오측정 구간에서도 신뢰도 높은 자연환기량 예측을 유지.</p>
+    </div>
+    <div class="paper">
+      <div class="meta"><span class="cat">일반화 · 도메인 적응</span>Electronics · 2024 · <span class="fa">제1저자</span></div>
+      <h4>Augmenting Knowledge for Individual NVR Prediction in Different Spatial and Temporal Cross-Building Environments</h4>
+      <p class="keep">Cross-Building 환경에서 전이학습·앙상블 기반 지식 증강으로 개별 건물 환경에 맞는 일반화 성능 개선.</p>
+    </div>
+    <h5 class="mono" style="font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; color:#777; margin:6mm 0 3mm;">주요 수상</h5>
+    <ul class="award-list" style="margin-top:0;">
+      <li><span>서울시장상 (SeSac 해커톤)</span><span class="yr">2024</span></li>
+      <li><span>한국정보과학회 우수논문상</span><span class="yr">2024</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>김민태 · 포트폴리오</span><span>05 / 06</span></div>
+</div>
+
+<!-- PAGE 6 · DOMESTIC PAPERS + LINKS -->
+<div class="page final">
+  <div class="pad" style="color:var(--paper);">
+    <h5 class="mono" style="font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; color:#8a8a8e; margin-bottom:3mm;">국내 논문 — 12편 (발췌)</h5>
+    <table class="dom-table" style="color:var(--paper);">
+      <tr><td class="yr">2025</td><td class="t keep">빠른 응답을 위한 규칙 기반 무인 커피 음성 주문 시스템</td><td class="v">KIISE TCP (KCI)</td></tr>
+      <tr><td class="yr">2024</td><td class="t keep">드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템</td><td class="v">KCC</td></tr>
+      <tr><td class="yr">2024</td><td class="t keep">잡음에 강한 딥러닝 모델을 적용한 변압기 이상전압 상태 분류</td><td class="v">석사학위논문</td></tr>
+      <tr><td class="yr">2023</td><td class="t keep">임베디드 환경 딥러닝 디지털 헬스케어 시스템 성능 비교</td><td class="v">한국정보기술학회</td></tr>
+      <tr><td class="yr">2022</td><td class="t keep">질병 이력의 자연어 분석 기반 임상시험 참여 자격요건 판단 외 2편</td><td class="v">한국통신학회 · KCC · ASK</td></tr>
+      <tr><td class="yr">2021</td><td class="t keep">U-net 기반 멜-스펙트로그램을 이용한 변압기 배경 소리 제거 외 2편</td><td class="v">KCC · KSC</td></tr>
+      <tr><td class="yr">2020</td><td class="t keep">소리 정보를 이용한 배전용 변압기의 이상 전압 탐지 외 1편</td><td class="v">KSC</td></tr>
+    </table>
+
+    <h2 style="margin-top:14mm;">글로 읽지 말고,<br><span class="accent">직접 눌러보세요.</span></h2>
+    <div class="qr-row">
+      <div class="qr-card blue">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fmintai09.github.io" alt="포트폴리오 QR">
+        <div class="label">Portfolio</div>
+        <div class="url">mintai09.github.io</div>
+      </div>
+      <div class="qr-card">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdemo-gateway.mintai.workers.dev%2F" alt="라이브 데모 QR">
+        <div class="label" style="color:var(--orange);">Live Demo · 10 Projects</div>
+        <div class="url">demo-gateway.mintai.workers.dev</div>
+      </div>
+    </div>
+    <div class="contact">
+      <div><b>EMAIL</b> mintai09@gmail.com</div>
+      <div><b>PHONE</b> 010-7597-7501</div>
+      <div><b>GITHUB</b> github.com/mintai09</div>
+    </div>
+  </div>
+  <div class="footer" style="border-color:var(--paper); color:var(--paper);"><span>김민태 · 포트폴리오</span><span>06 / 06</span></div>
+</div>
+
+</body>
+</html>
