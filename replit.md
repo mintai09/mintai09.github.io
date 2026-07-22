@@ -1,6 +1,6 @@
-# [Project name]
+# 김민태 포트폴리오
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+AI 연구원 김민태(Mintai Kim)의 한국어 개인 포트폴리오 사이트 — 경력, 대표 프로젝트, SCI 논문, 기술 스택을 강렬한 브루탈리스트/에디토리얼 스타일로 소개하는 단일 페이지 사이트 (artifacts/portfolio, "/" 경로, 프론트엔드 전용).
 
 ## Run & Operate
 
