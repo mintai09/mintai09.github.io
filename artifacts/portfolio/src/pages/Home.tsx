@@ -165,7 +165,8 @@ const FIELDS = [
 
 const HIGHLIGHTS = [
   { label: '서울 카페쇼 로봇 바리스타 시연', desc: '직접 개발한 무인 음성 주문 시스템을 서울 카페쇼 현장에서 시연', href: 'https://www.yna.co.kr/view/PYH20231108109500013', linkLabel: '연합뉴스 화보' },
-  { label: '언론 보도 — 무인 로봇 카페 연구', desc: '초거대 AI 기반 무인 드라이브 스루 로봇 카페 연구가 언론에 소개', href: 'https://www.yna.co.kr/view/AKR20240802119700004', linkLabel: '기사 보기' },
+  { label: '2024 새싹 해커톤 우수상', desc: '다국어 LLM AICC "소리소리"로 새싹 해커톤에서 우수상 수상', href: 'https://www.yna.co.kr/view/AKR20240802119700004', linkLabel: '기사 보기' },
+  { label: '2022 태양광 발전량 예측대회', desc: 'POSTECH 태양광 발전량 예측 경진대회 수상이 언론에 소개', href: 'https://www.dynews1.com/news/articleView.html?idxno=558867', linkLabel: '기사 보기' },
   { label: 'Google Scholar', desc: 'SCI(E) 4편 · 국내 12편 — 전체 논문 목록과 인용 현황', href: 'https://scholar.google.co.kr/citations?user=oE8MnboAAAAJ&hl=ko', linkLabel: '프로필 열기' },
 ];
 
@@ -542,7 +543,7 @@ export default function Home() {
               현장의 기록<span className="text-accent">.</span>
             </h2>
           </FadeIn>
-          <StaggerContainer className="grid md:grid-cols-3 gap-6 md:gap-8">
+          <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {HIGHLIGHTS.map((h, i) => (
               <StaggerItem key={i} className="group relative">
                 <div className="absolute inset-0 bg-foreground translate-x-2 translate-y-2 hidden sm:block" />
