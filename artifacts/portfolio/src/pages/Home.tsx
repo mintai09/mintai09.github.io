@@ -8,7 +8,7 @@ import profileImg from '@/assets/profile.jpg';
 const METRICS = [
   { label: '연구 경력', value: '6년+' },
   { label: 'SCI(E) 논문', value: '4편', sub: '(제1저자 3편)' },
-  { label: '국내 학회 논문', value: '10편+' },
+  { label: '국내 논문', value: '12편', sub: '(KCI · 학회 · 학위논문)' },
   { label: '참여 국가과제', value: '6개' },
 ];
 
@@ -47,12 +47,12 @@ const PROJECTS = [
   },
   {
     id: '04',
-    title: '노이즈 강건 생체신호 딥러닝',
-    subtitle: '웨어러블 ECG/PPG 모션 아티팩트 대응',
-    desc: 'STFT 및 Mel-Spectrogram 변환 후 U-Net을 활용한 노이즈 억제와 CNN 분류 파이프라인 구축.',
+    title: '소음 환경 변압기 음향 진단',
+    subtitle: '실환경 노이즈에 강건한 신호처리 딥러닝',
+    desc: '실제 소음이 섞인 변압기 음향 신호에서 이상 전압을 진단. Mel-Spectrogram 변환, U-Net 노이즈 억제, CNN 분류로 이어지는 파이프라인을 실측 테스트베드에서 검증.',
     results: ['소음 환경 94%+ 분류 정확도', 'SCI 제1저자 논문 (Sensors)'],
     role: '파이프라인 전체 설계 및 실험',
-    tech: ['PyTorch', 'U-Net', 'CNN', 'Signal Processing'],
+    tech: ['PyTorch', 'U-Net', 'CNN', 'Mel-Spectrogram'],
     color: 'bg-[#0044FF]'
   },
   {
@@ -60,7 +60,7 @@ const PROJECTS = [
     title: '시계열 예측 & 앙상블',
     subtitle: '오측정(Mismeasurement) 환경 대응',
     desc: 'LSTM/GRU 기반 모델에 보조 데이터(Auxiliary Data)와 Bagging Ensemble 기법을 적용하여 현실 환경의 결측치 및 오측정에 강건한 모델 개발.',
-    results: ['정확도 25% 개선', '실환경 장기 예측 98%+ 정확도', 'SCI 3편 게재 (Electronics)'],
+    results: ['정확도 25% 개선', '실환경 장기 예측 98%+ 정확도', 'SCI 3편 게재 (Electronics, 제1저자 2편)'],
     role: '알고리즘 연구 및 모델 고도화',
     tech: ['LSTM/GRU', 'Bagging Ensemble', 'SHAP'],
     color: 'bg-[#FF3300]'
@@ -78,13 +78,13 @@ const EXPERIENCE = [
     period: '2022.03 – 2024.06',
     role: '석사연구원',
     org: '상명대학교',
-    desc: '초거대 AI 기반 무인 로봇 카페 시스템 개발, 음성 인식+LLM 주문 시스템 설계, 시계열 기반 자연환기 예측 모델, SCI 논문 3편'
+    desc: '무인 로봇 카페 음성 주문 시스템 설계·구현, 시계열 기반 자연환기 예측 연구 — SCI 3편 (제1저자 2편)'
   },
   {
     period: '2018.03 – 2022.02',
     role: '학부연구원',
     org: '상명대학교',
-    desc: 'NLP 기반 임상 용어 분석, 소리 기반 변압기 고장 진단 모델, 위치 기반+협업 필터링 관광 추천 시스템, SCI 논문 1편 제1저자'
+    desc: '변압기 음향 진단 연구(SCI 제1저자, Sensors), 임상시험 NLP·의료 데이터 분석, 추천 시스템 개발'
   }
 ];
 
@@ -302,9 +302,12 @@ export default function Home() {
       <section className="py-24 md:py-32 px-6 md:px-12 border-b-8 border-foreground bg-muted/30">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
-            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-16 md:mb-24">
+            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-6">
               Selected Work<span className="text-primary">.</span>
             </h2>
+            <p className="text-xl md:text-2xl font-bold text-muted-foreground max-w-3xl break-keep mb-16 md:mb-24">
+              음향 신호에서 LLM 서비스까지 — 실환경의 소음·결측·불확실성을 정면으로 다룬 다섯 개의 대표 작업.
+            </p>
           </FadeIn>
 
           <div className="space-y-12 md:space-y-24">
