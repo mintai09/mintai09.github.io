@@ -231,7 +231,7 @@ export default function Home() {
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative min-h-[100dvh] flex flex-col justify-end p-6 md:p-12 pb-24 border-b-8 border-foreground">
+      <section className="relative min-h-[100dvh] flex flex-col justify-end p-6 pt-24 md:p-12 md:pt-12 pb-20 md:pb-24 border-b-8 border-foreground">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end w-full">
           <div className="lg:col-span-8 z-10">
             <FadeIn delay={0.2}>
@@ -248,7 +248,7 @@ export default function Home() {
             </FadeIn>
           </div>
           
-          <div className="lg:col-span-4 relative h-[50vh] lg:h-[70vh] w-full mt-12 lg:mt-0">
+          <div className="lg:col-span-4 relative h-[45vh] md:h-[50vh] lg:h-[70vh] w-full mt-10 lg:mt-0 pr-4 lg:pr-0">
             <FadeIn delay={0.6} className="absolute inset-0 w-full h-full">
               <div className="w-full h-full relative group">
                 <div className="absolute inset-0 bg-primary translate-x-4 translate-y-4 border-4 border-foreground transition-transform duration-300 group-hover:translate-x-6 group-hover:translate-y-6" />
@@ -265,7 +265,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-6 md:left-12 flex items-center gap-2 font-bold uppercase text-sm">
+        <div className="absolute bottom-8 left-6 md:left-12 hidden md:flex items-center gap-2 font-bold uppercase text-sm">
           <ArrowDown size={16} /> Scroll to explore
         </div>
       </section>
@@ -529,7 +529,7 @@ export default function Home() {
       <footer className="bg-foreground text-background py-24 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
         
-        <div className="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row justify-between items-end gap-12">
+        <div className="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
           <div>
             <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8">
               Let's Build<br/>
@@ -550,7 +550,7 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="text-right">
+          <div className="text-left md:text-right">
             <p className="font-bold text-muted-foreground">© {new Date().getFullYear()} Mintai Kim</p>
             <p className="text-sm font-bold text-muted-foreground mt-2">AI RESEARCHER / DEEP LEARNING ENGINEER</p>
           </div>
