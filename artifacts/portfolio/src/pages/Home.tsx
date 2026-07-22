@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import profileImg from '@/assets/profile.jpg';
 import { ExternalLink, Github, Mail, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
+import ProjectGraphic, { type MotifKind } from '@/components/ProjectGraphic';
 
 // --- DATA ---
 const METRICS = [
@@ -22,6 +23,7 @@ const PROJECTS = [
     results: ['평균 응답 2초 이내', '주문 인식 정확도 90%+', 'KCI 논문 및 언론 보도'],
     role: '기획부터 아키텍처, 구현 전 과정 담당',
     tech: ['ChatGPT', 'HotWord', 'Google TTS'],
+    motif: 'voice' as MotifKind,
     color: 'bg-[#0044FF]'
   },
   {
@@ -32,6 +34,7 @@ const PROJECTS = [
     results: ['응답 지연 75% 단축', '서울시장상 수상 (SeSac 해커톤)'],
     role: '시스템 아키텍처 설계 및 파이프라인 구현',
     tech: ['LLM Intent Analysis', 'RAG', 'Agent Workflow'],
+    motif: 'rag' as MotifKind,
     color: 'bg-[#FF3300]'
   },
   {
@@ -42,6 +45,7 @@ const PROJECTS = [
     results: ['응답 신뢰도 대폭 향상', '실시간 API 서빙'],
     role: '의료 지식 RAG 파이프라인 설계',
     tech: ['LangChain', 'Vector DB', 'FastAPI', 'REST API'],
+    motif: 'medical' as MotifKind,
     color: 'bg-black'
   },
   {
@@ -52,6 +56,7 @@ const PROJECTS = [
     results: ['소음 환경 94%+ 분류 정확도', 'SCI 제1저자 논문 (Sensors)'],
     role: '파이프라인 전체 설계 및 실험',
     tech: ['PyTorch', 'U-Net', 'CNN', 'Mel-Spectrogram'],
+    motif: 'spectrogram' as MotifKind,
     color: 'bg-[#0044FF]'
   },
   {
@@ -62,6 +67,7 @@ const PROJECTS = [
     results: ['정확도 25% 개선', '실환경 장기 예측 98%+ 정확도', 'SCI 3편 게재 (Electronics, 제1저자 2편)'],
     role: '알고리즘 연구 및 모델 고도화',
     tech: ['LSTM/GRU', 'Bagging Ensemble', 'SHAP'],
+    motif: 'timeseries' as MotifKind,
     color: 'bg-[#FF3300]'
   }
 ];
@@ -190,6 +196,12 @@ const DomesticPapers = () => {
 };
 
 export default function Home() {
+  React.useEffect(() => {
+    if (window.location.hash) {
+      const el = document.getElementById(window.location.hash.slice(1));
+      if (el) setTimeout(() => el.scrollIntoView(), 300);
+    }
+  }, []);
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden selection:bg-primary selection:text-white">
       
@@ -290,7 +302,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS SECTION */}
-      <section className="py-24 md:py-32 px-6 md:px-12 border-b-8 border-foreground bg-muted/30">
+      <section id="work" className="py-24 md:py-32 px-6 md:px-12 border-b-8 border-foreground bg-muted/30">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-6">
@@ -314,6 +326,7 @@ export default function Home() {
                         <div className="text-6xl md:text-8xl font-black text-muted-foreground/30 mb-4">{project.id}</div>
                         <h3 className="text-3xl md:text-4xl font-bold leading-tight break-keep">{project.title}</h3>
                         <p className="text-lg md:text-xl text-primary font-bold mt-4">{project.subtitle}</p>
+                        <ProjectGraphic kind={project.motif} className="mt-8" />
                       </div>
                       
                       <div className="lg:w-2/3 flex flex-col justify-between">
