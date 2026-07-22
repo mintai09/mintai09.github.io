@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import HeroGraphic from '@/components/HeroGraphic';
 import { ExternalLink, Github, Mail, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
-import profileImg from '@/assets/profile.jpg';
 
 // --- DATA ---
 const METRICS = [
@@ -173,12 +173,14 @@ const DomesticPapers = () => {
   );
 };
 
-const Marquee = ({ text, className = "" }: { text: string, className?: string }) => (
+const Marquee = ({ text, className = "" }: { text: string, className?: string }) => {
+  const reduceMotion = useReducedMotion();
+  return (
   <div className={`overflow-hidden whitespace-nowrap py-6 flex items-center ${className}`}>
     <motion.div
       initial={{ x: "0%" }}
-      animate={{ x: "-50%" }}
-      transition={{ ease: "linear", duration: 20, repeat: Infinity }}
+      animate={reduceMotion ? { x: "0%" } : { x: "-50%" }}
+      transition={{ ease: "linear", duration: 80, repeat: Infinity }}
       className="flex space-x-8 text-5xl md:text-8xl font-black uppercase tracking-tighter"
     >
       {[...Array(6)].map((_, i) => (
@@ -189,11 +191,13 @@ const Marquee = ({ text, className = "" }: { text: string, className?: string })
       ))}
     </motion.div>
   </div>
-);
+  );
+};
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
-  const yImage = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
+  const reduceMotion = useReducedMotion();
+  const yImage = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '15%']);
 
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -240,11 +244,7 @@ export default function Home() {
               <div className="w-full h-full relative group">
                 <div className="absolute inset-0 bg-primary translate-x-4 translate-y-4 border-4 border-foreground transition-transform duration-300 group-hover:translate-x-6 group-hover:translate-y-6" />
                 <motion.div style={{ y: yImage }} className="absolute inset-0 w-full h-full border-4 border-foreground overflow-hidden bg-muted">
-                  <img 
-                    src={profileImg} 
-                    alt="Mintai Kim" 
-                    className="w-full h-full object-cover filter grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0"
-                  />
+                  <HeroGraphic />
                 </motion.div>
               </div>
             </FadeIn>
@@ -252,8 +252,8 @@ export default function Home() {
         </div>
 
         <motion.div 
-          animate={{ y: [0, 10, 0] }} 
-          transition={{ repeat: Infinity, duration: 2 }}
+          animate={reduceMotion ? { y: 0 } : { y: [0, 8, 0] }} 
+          transition={{ repeat: Infinity, duration: 3 }}
           className="absolute bottom-8 left-6 md:left-12 flex items-center gap-2 font-bold uppercase text-sm"
         >
           <ArrowDown size={16} /> Scroll to explore
@@ -484,8 +484,8 @@ export default function Home() {
         <div className="overflow-hidden whitespace-nowrap flex items-center">
           <motion.div
             initial={{ x: "0%" }}
-            animate={{ x: "-50%" }}
-            transition={{ ease: "linear", duration: 25, repeat: Infinity }}
+            animate={reduceMotion ? { x: "0%" } : { x: "-50%" }}
+            transition={{ ease: "linear", duration: 90, repeat: Infinity }}
             className="flex space-x-4 text-2xl md:text-4xl font-bold uppercase"
           >
             {[...Array(3)].map((_, i) => (
