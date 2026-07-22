@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import profileImg from '@/assets/profile.jpg';
-import { ExternalLink, Github, Mail, Phone, Instagram, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
+import { ExternalLink, Github, Mail, Phone, Instagram, ArrowRight, ArrowDown, ChevronDown, MonitorPlay } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
 import ProjectGraphic, { type MotifKind } from '@/components/ProjectGraphic';
 
@@ -229,6 +229,9 @@ export default function Home() {
             <a href="https://www.instagram.com/min___tai/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 프로필" className="flex items-center gap-1.5 p-1.5 sm:p-0 -m-1.5 sm:m-0 hover:underline underline-offset-4" data-testid="link-header-instagram">
               <Instagram size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">Instagram</span>
             </a>
+            <a href="https://demo-gateway.mintai.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="라이브 데모 사이트" className="flex items-center gap-1.5 p-1.5 sm:p-0 -m-1.5 sm:m-0 hover:underline underline-offset-4" data-testid="link-header-demo">
+              <MonitorPlay size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">Live Demo</span>
+            </a>
           </nav>
           <div className={`text-right text-sm md:text-base ${scrolled ? 'hidden' : 'hidden md:block'}`}>
             <p>AI RESEARCHER</p>
@@ -389,6 +392,33 @@ export default function Home() {
               </FadeIn>
             ))}
           </div>
+
+          {/* LIVE DEMO CTA */}
+          <FadeIn delay={0.1}>
+            <div className="group relative mt-16 md:mt-24">
+              <div className="absolute inset-0 bg-accent translate-x-3 translate-y-3 md:translate-x-6 md:translate-y-6 border-4 border-foreground transition-transform duration-300 group-hover:translate-x-8 group-hover:translate-y-8 hidden sm:block" />
+              <a
+                href="https://demo-gateway.mintai.workers.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="link-demo-cta"
+                className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-4 border-foreground bg-primary text-primary-foreground p-6 md:p-12 transition-transform duration-300 group-hover:-translate-x-2 group-hover:-translate-y-2"
+              >
+                <div>
+                  <p className="font-mono text-xs md:text-sm font-bold uppercase tracking-wider mb-3 opacity-80">10 Projects · Live Demos</p>
+                  <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tighter break-keep">
+                    글로 읽지 말고, 직접 눌러보세요.
+                  </h3>
+                  <p className="text-lg md:text-xl font-bold mt-4 break-keep opacity-90">
+                    실제로 동작하는 데모 10개를 모아둔 라이브 데모 사이트가 열려 있습니다.
+                  </p>
+                </div>
+                <span className="shrink-0 inline-flex items-center gap-3 font-mono font-bold uppercase tracking-wider text-lg md:text-xl border-4 border-primary-foreground px-6 py-4">
+                  라이브 데모 열기 <ExternalLink className="w-6 h-6" aria-hidden="true" />
+                </span>
+              </a>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
