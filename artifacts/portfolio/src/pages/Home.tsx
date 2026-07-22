@@ -133,18 +133,40 @@ const PAPERS_SCI = [
 ];
 
 const PAPERS_DOMESTIC = [
-  { title: '빠른 응답을 위한 규칙 기반 무인 커피 음성 주문 시스템', venue: 'KIISE Transactions on Computing Practices (KCI)', year: '2025', category: '음성 주문 시스템', doi: 'https://doi.org/10.5626/ktcp.2025.31.4.172' },
-  { title: '드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2024', category: '음성 주문 시스템' },
-  { title: '잡음에 강한 딥러닝 모델을 적용한 음향 신호를 이용한 변압기의 이상전압 상태 분류', venue: '상명대학교 석사학위논문', year: '2024', category: '음향 · 신호처리' },
-  { title: '임베디드 환경에서 딥러닝 기반 디지털 헬스케어 시스템의 성능 비교: Jetson TX2 NX와 Raspberry Pi 4', venue: '한국정보기술학회 추계 종합학술대회', year: '2023', category: '의료 AI' },
-  { title: '질병 이력의 자연어 분석 기반 임상시험 참여 자격요건 판단', venue: '한국통신학회 하계종합학술발표회', year: '2022', category: '의료 NLP' },
-  { title: '임상시험 참여의 적격성 판독을 위한 NLP 기반 전문가 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2022', category: '의료 NLP' },
-  { title: '준지도학습 기반 LDL-콜레스테롤 예측의 정확도 개선', venue: 'ASK 학술발표대회 (한국정보처리학회)', year: '2022', category: '의료 AI' },
-  { title: 'U-net 기반 멜-스펙트로그램을 이용한 배전용 변압기의 배경 소리 제거', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2021', category: '음향 · 신호처리', first: true },
-  { title: '이상지질혈증 연관 인자를 활용한 얕은 학습 기반 HDL-콜레스테롤 예측', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2021', category: '의료 AI' },
-  { title: '고지혈증 진단의 기계학습 정확도 개선을 위한 중요 임상데이터 특징 선택', venue: '국내 학술대회', year: '2021', category: '의료 AI' },
-  { title: '소리 정보를 이용한 배전용 변압기의 이상 전압 탐지', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2020', category: '음향 · 신호처리', first: true },
-  { title: '딥러닝 기반 의료 설문 결측 데이터 보간', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2020', category: '의료 AI' },
+  { title: '빠른 응답을 위한 규칙 기반 무인 커피 음성 주문 시스템', venue: 'KIISE Transactions on Computing Practices (KCI)', year: '2025', category: '음성 주문 시스템', doi: 'https://doi.org/10.5626/ktcp.2025.31.4.172', summary: '규칙 기반 98% vs LLM 93.2% 정확도, 처리 속도 최대 약 5만 배 개선 · CER 76.19% 개선' },
+  { title: '드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2024', category: '음성 주문 시스템', summary: '규칙 기반 98.7% vs LLM 97.5% 정확도, 순방향 추론으로 처리 속도 약 7천 배 개선' },
+  { title: '잡음에 강한 딥러닝 모델을 적용한 음향 신호를 이용한 변압기의 이상전압 상태 분류', venue: '상명대학교 석사학위논문', year: '2024', category: '음향 · 신호처리', summary: 'U-Net 노이즈 억제 + CNN 분류로 실환경 소음 속 94%+ 분류 정확도' },
+  { title: '임베디드 환경에서 딥러닝 기반 디지털 헬스케어 시스템의 성능 비교: Jetson TX2 NX와 Raspberry Pi 4', venue: '한국정보기술학회 추계 종합학술대회', year: '2023', category: '의료 AI', summary: 'MediaPipe 기반 비대칭·보행 진단, Jetson TX2 NX가 최대 25초 더 빠른 수행 속도' },
+  { title: '질병 이력의 자연어 분석 기반 임상시험 참여 자격요건 판단', venue: '한국통신학회 하계종합학술발표회', year: '2022', category: '의료 NLP', summary: '포함/배제 조건 BERT 이중 처리 — 예측 정확도 96.02% (제2형 당뇨병)' },
+  { title: '임상시험 참여의 적격성 판독을 위한 NLP 기반 전문가 시스템', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2022', category: '의료 NLP', summary: '자동 생성 규칙이 실제 규정과 일치하는 정확도 평균 99.03%' },
+  { title: '준지도학습 기반 LDL-콜레스테롤 예측의 정확도 개선', venue: 'ASK 학술발표대회 (한국정보처리학회)', year: '2022', category: '의료 AI', summary: '혈액 예측 정보 활용 시 71.4% 정확도 — 신체 계측만 사용 대비 4.4%p 개선' },
+  { title: 'U-net 기반 멜-스펙트로그램을 이용한 배전용 변압기의 배경 소리 제거', venue: '한국컴퓨터종합학술대회 (KCC)', year: '2021', category: '음향 · 신호처리', first: true, summary: '멜-스펙트로그램 U-Net으로 실환경 배경 소음 제거 파이프라인 제안' },
+  { title: '이상지질혈증 연관 인자를 활용한 얕은 학습 기반 HDL-콜레스테롤 예측', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2021', category: '의료 AI', summary: '비침습 인자만으로 70.8% 정확도 — 전체 특징 사용 대비 5.5%p 개선' },
+  { title: '고지혈증 진단의 기계학습 정확도 개선을 위한 중요 임상데이터 특징 선택', venue: '국내 학술대회', year: '2021', category: '의료 AI', summary: '25개 중 10개 중요 특징 선별로 최대 13.3% 정확도 개선' },
+  { title: '소리 정보를 이용한 배전용 변압기의 이상 전압 탐지', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2020', category: '음향 · 신호처리', first: true, summary: '소리 정보만으로 배전용 변압기 이상 전압 탐지 가능성 검증' },
+  { title: '딥러닝 기반 의료 설문 결측 데이터 보간', venue: '한국소프트웨어종합학술대회 (KSC)', year: '2020', category: '의료 AI', summary: 'DAE 기반 복원으로 결측 40% 환경에서 약 10%p 정확도 개선' },
+];
+
+const NATIONAL_PROJECTS = [
+  { title: '초거대 AI 기반 완전 무인 드라이브 스루 로봇 카페 시스템 개발', desc: 'LLM과 음성 인식을 활용한 주문 시스템 설계 및 연구 수행 — KCI급 논문 1편 제1저자 게재' },
+  { title: '시계열 데이터를 이용한 건물 자연환기량 예측 모델 개발', desc: 'SCI급 논문 3편 저자 참여 (제1저자 2편)' },
+  { title: '임상 유전체·임상시험 빅데이터 기반 암 진단 및 치료 지원 전문가 서비스 연구', desc: '임상시험 적격성 판독 NLP 시스템 설계 및 실험' },
+  { title: '라이프로그 및 임상 데이터를 활용한 딥러닝 모델 연구', desc: '콜레스테롤 예측, 결측 데이터 보간 등 의료 AI 모델 개발' },
+  { title: '임상 전문용어 기반 자연어처리(NLP) 시스템 설계', desc: 'BERT 기반 임상시험 자격요건 판독 — 정확도 96%+' },
+  { title: '소리 데이터를 활용한 변압기 고장 진단 모델 개발', desc: 'SCI급 논문 1편 제1저자 게재 (Sensors)' },
+];
+
+const FIELDS = [
+  { field: '소리 인식', apps: ['무인 드라이브 스루 음성 주문 시스템', '소음 환경 변압기 이상 전압 진단'] },
+  { field: '시계열 예측', apps: ['건물 자연환기량 예측 모델', '상업용 전력 소비 예측 (앙상블 98.4%)'] },
+  { field: '의료 딥러닝', apps: ['비전 기반 디지털 헬스케어 시스템', '콜레스테롤 예측·결측 데이터 복원'] },
+  { field: '자연어처리', apps: ['의학 지식 기반 LLM 질의응답 시스템', '임상시험 적격성 자동 판독'] },
+];
+
+const HIGHLIGHTS = [
+  { label: '서울 카페쇼 로봇 바리스타 시연', desc: '직접 개발한 무인 음성 주문 시스템을 서울 카페쇼 현장에서 시연', href: 'https://www.yna.co.kr/view/PYH20231108109500013', linkLabel: '연합뉴스 화보' },
+  { label: '언론 보도 — 무인 로봇 카페 연구', desc: '초거대 AI 기반 무인 드라이브 스루 로봇 카페 연구가 언론에 소개', href: 'https://www.yna.co.kr/view/AKR20240802119700004', linkLabel: '기사 보기' },
+  { label: 'Google Scholar', desc: 'SCI(E) 4편 · 국내 12편 — 전체 논문 목록과 인용 현황', href: 'https://scholar.google.co.kr/citations?user=oE8MnboAAAAJ&hl=ko', linkLabel: '프로필 열기' },
 ];
 
 const STACK = ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas/NumPy', 'LSTM/GRU', 'CNN', 'U-Net', 'Ensemble', 'STFT', 'Mel-Spectrogram', 'Noise Filtering', 'LLM/RAG', 'LangChain', 'Vector DB', 'FastAPI', 'Git', 'SHAP Explainability'];
@@ -186,6 +208,12 @@ const DomesticPapers = () => {
                 </a>
               ) : (
                 <p className="font-bold text-sm leading-snug break-keep">{paper.title}</p>
+              )}
+              {paper.summary && (
+                <p className="text-sm text-muted-foreground font-medium break-keep flex items-start gap-1.5">
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 mt-1 text-accent" aria-hidden="true" />
+                  {paper.summary}
+                </p>
               )}
             </div>
           ))}
@@ -446,6 +474,94 @@ export default function Home() {
               </p>
             </FadeIn>
           </div>
+        </div>
+      </section>
+
+      {/* RESEARCH → REALITY */}
+      <section className="py-24 md:py-32 px-6 md:px-12 border-b-8 border-foreground">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-6">
+              Research → Reality<span className="text-accent">.</span>
+            </h2>
+            <p className="text-xl md:text-2xl font-bold text-muted-foreground max-w-3xl break-keep mb-16">
+              네 개의 연구 분야가 각각 실제로 동작하는 시스템으로 이어졌습니다.
+            </p>
+          </FadeIn>
+          <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {FIELDS.map((f, i) => (
+              <StaggerItem key={i} className="border-4 border-foreground p-6 flex flex-col gap-4 hover:bg-foreground hover:text-background transition-colors duration-300 group" data-testid={`card-field-${i}`}>
+                <h3 className="text-2xl font-black break-keep">{f.field}</h3>
+                <div className="w-10 h-1 bg-primary group-hover:bg-accent transition-colors" />
+                <ul className="space-y-3 mt-auto">
+                  {f.apps.map((app, j) => (
+                    <li key={j} className="flex items-start gap-2 font-bold text-sm leading-snug break-keep">
+                      <ArrowRight className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                      {app}
+                    </li>
+                  ))}
+                </ul>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* NATIONAL PROJECTS */}
+      <section className="py-24 md:py-32 px-6 md:px-12 border-b-8 border-foreground bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6">
+              국가과제 참여 이력<span className="text-primary">.</span>
+            </h2>
+            <p className="text-xl md:text-2xl font-bold text-muted-foreground max-w-3xl break-keep mb-16">
+              6개 국가 연구과제에 참여하며 연구를 논문과 실제 시스템으로 완결했습니다.
+            </p>
+          </FadeIn>
+          <div className="border-4 border-foreground divide-y-4 divide-foreground bg-background">
+            {NATIONAL_PROJECTS.map((np, i) => (
+              <FadeIn key={i} delay={i * 0.05}>
+                <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8 p-6 md:p-8 hover:bg-primary hover:text-primary-foreground transition-colors duration-200 group" data-testid={`row-national-project-${i}`}>
+                  <span className="font-mono text-2xl md:text-3xl font-black text-muted-foreground/40 group-hover:text-primary-foreground/50 shrink-0 w-14">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="text-lg md:text-xl font-bold break-keep leading-snug">{np.title}</h3>
+                    <p className="text-sm md:text-base font-medium mt-1 text-muted-foreground group-hover:text-primary-foreground/80 break-keep">{np.desc}</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FIELD HIGHLIGHTS */}
+      <section className="py-24 md:py-32 px-6 md:px-12 border-b-8 border-foreground">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-16">
+              현장의 기록<span className="text-accent">.</span>
+            </h2>
+          </FadeIn>
+          <StaggerContainer className="grid md:grid-cols-3 gap-6 md:gap-8">
+            {HIGHLIGHTS.map((h, i) => (
+              <StaggerItem key={i} className="group relative">
+                <div className="absolute inset-0 bg-foreground translate-x-2 translate-y-2 hidden sm:block" />
+                <a
+                  href={h.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative z-10 flex flex-col gap-4 h-full border-4 border-foreground bg-background p-6 md:p-8 transition-transform duration-200 group-hover:-translate-x-1 group-hover:-translate-y-1"
+                  data-testid={`link-highlight-${i}`}
+                >
+                  <h3 className="text-xl md:text-2xl font-black break-keep leading-tight">{h.label}</h3>
+                  <p className="font-medium text-muted-foreground break-keep">{h.desc}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-primary">
+                    {h.linkLabel} <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </a>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         </div>
       </section>
 
