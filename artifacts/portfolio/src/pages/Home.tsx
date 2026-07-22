@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import profileImg from '@/assets/profile.jpg';
 import { ExternalLink, Github, Mail, Phone, Instagram, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/motion';
@@ -196,6 +196,13 @@ const DomesticPapers = () => {
 };
 
 export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   React.useEffect(() => {
     if (window.location.hash) {
       const el = document.getElementById(window.location.hash.slice(1));
@@ -206,7 +213,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-hidden selection:bg-primary selection:text-white">
       
       {/* HEADER */}
-      <header className="fixed top-0 w-full z-50 mix-blend-difference text-white p-6 md:p-8 flex justify-between items-start pointer-events-none gap-4">
+      <header className={`fixed top-0 w-full z-50 flex justify-between items-start pointer-events-none gap-4 border-b-4 transition-[background-color,color,border-color,padding] duration-300 ${scrolled ? 'bg-background text-foreground border-foreground p-4 px-6 md:px-8' : 'mix-blend-difference text-white border-transparent p-6 md:p-8'}`}>
         <div className="font-bold tracking-tight text-xl shrink-0">MINTAI.KIM</div>
         <div className="flex flex-col items-end gap-2">
           <nav className="pointer-events-auto flex flex-wrap justify-end items-center gap-x-4 gap-y-1 font-mono text-xs md:text-sm font-bold uppercase tracking-wider" aria-label="연락처">
@@ -223,7 +230,7 @@ export default function Home() {
               <Instagram size={16} aria-hidden="true" className="shrink-0" /><span className="hidden sm:inline">Instagram</span>
             </a>
           </nav>
-          <div className="text-right text-sm md:text-base hidden md:block">
+          <div className={`text-right text-sm md:text-base ${scrolled ? 'hidden' : 'hidden md:block'}`}>
             <p>AI RESEARCHER</p>
             <p>DEEP LEARNING ENG.</p>
           </div>
