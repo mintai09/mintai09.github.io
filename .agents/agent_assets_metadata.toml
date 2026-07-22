@@ -18,3 +18,33 @@ id = "GGwL0CoeQEZSQArB0MDOU"
 uri = "file://.local/outputs/---------.pptx"
 type = "slides"
 title = "김민태 포트폴리오 (PPTX, 사진 포함)"
+
+[[outputs]]
+id = "rZakIKTKuvN76nSyS9XfU"
+uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EB%A7%9E%EC%B6%A4/LLM_%EC%84%9C%EB%B9%84%EC%8A%A4_%EA%B8%B0%EC%97%85%EC%9A%A9.docx"
+type = "word_document"
+title = "자기소개서 — LLM 서비스 기업용"
+
+[[outputs]]
+id = "KMawkjTmWhiubIOmDq6iM"
+uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EB%A7%9E%EC%B6%A4/%EC%9D%8C%EC%84%B1AI_%EA%B8%B0%EC%97%85%EC%9A%A9.docx"
+type = "word_document"
+title = "자기소개서 — 음성 AI 기업용"
+
+[[outputs]]
+id = "R_LsAo5C70zmzvHEeetoN"
+uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EB%A7%9E%EC%B6%A4/%EC%9D%98%EB%A3%8CAI_%EA%B8%B0%EC%97%85%EC%9A%A9.docx"
+type = "word_document"
+title = "자기소개서 — 의료·헬스케어 AI 기업용"
+
+[[outputs]]
+id = "XFaJyY-qAF9a0LMHgKG8I"
+uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EB%A7%9E%EC%B6%A4/%EC%97%90%EB%84%88%EC%A7%80_%EC%A0%9C%EC%A1%B0AI_%EA%B8%B0%EC%97%85%EC%9A%A9.docx"
+type = "word_document"
+title = "자기소개서 — 에너지·제조 산업 AI 기업용"
+
+[[outputs]]
+id = "aIWX_nfVtCfnef3ggEEmK"
+uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EB%A7%9E%EC%B6%A4/AI%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85_%EA%B8%B0%EC%97%85%EC%9A%A9.docx"
+type = "word_document"
+title = "자기소개서 — AI 스타트업용"
