@@ -6,3 +6,9 @@ id = "joDM31wuwtk-goxYLxvpU"
 uri = "file://docs/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C_%EA%B9%80%EB%AF%BC%ED%83%9C.docx"
 type = "word_document"
 title = "자기소개서 — 김민태 (DOCX)"
+
+[[outputs]]
+id = "4r_cumqgZpoufBaaVeDzE"
+uri = "file://.local/outputs/------------.pptx"
+type = "slides"
+title = "김민태 포트폴리오 발표 (PPTX)"

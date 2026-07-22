@@ -1,0 +1,27 @@
+kind = "slides"
+previewPath = "/portfolio-deck/"
+title = "김민태 포트폴리오 발표"
+version = "1.0.0"
+id = "artifacts/portfolio-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/portfolio-deck/" ]
+localPort = 18741
+
+[services.development]
+run = "pnpm --filter @workspace/portfolio-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/portfolio-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/portfolio-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18741"
+BASE_PATH = "/portfolio-deck/"
