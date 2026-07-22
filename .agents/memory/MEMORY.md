@@ -1,0 +1,1 @@
+- [GitHub Pages deploy method](github-pages-deploy.md) — connector token lacks workflow scope; deploy portfolio by pushing static build to gh-pages via Git Data API, not Actions.
