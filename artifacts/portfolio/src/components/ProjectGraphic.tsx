@@ -1,13 +1,14 @@
 import React from 'react';
 
 /**
- * Domain-motif mini graphics for the Selected Work project cards.
- * Brutalist palette: black (foreground), off-white (background),
- * blue #0044FF (primary), orange #FF3300 (accent).
- * Each motif is a pure SVG rendered with currentColor-safe theme classes.
+ * Domain-motif mini graphics for the Selected Work project spreads.
+ * Quiet editorial palette, tokens only: foreground / background / muted for
+ * structure, `primary` (and `primary/60`) as the single signal colour,
+ * `foreground/70` for "strong" cells. No hard-coded hex anywhere.
+ * Each motif is a pure, deterministic SVG (320×96 viewBox), aria-hidden.
  */
 
-type MotifKind = 'voice' | 'rag' | 'medical' | 'spectrogram' | 'timeseries';
+type MotifKind = 'voice' | 'rag' | 'medical' | 'spectrogram' | 'timeseries' | 'esg';
 
 const VIEW_W = 320;
 const VIEW_H = 96;
@@ -28,7 +29,7 @@ const VoiceWaveform = () => {
           y={VIEW_H / 2 - b.h / 2}
           width={7}
           height={b.h}
-          className={b.hot ? 'fill-[#FF3300]' : 'fill-[#0044FF]'}
+          className={b.hot ? 'fill-foreground/70' : 'fill-primary'}
         />
       ))}
       <line x1={0} y1={VIEW_H / 2} x2={VIEW_W} y2={VIEW_H / 2} className="stroke-foreground/20" strokeWidth={2} strokeDasharray="4 6" />
@@ -56,9 +57,9 @@ const RagNodes = () => {
       {outs.map((o, i) => (
         <line key={i} x1={nodes[1].x} y1={nodes[1].y} x2={o.x} y2={o.y} className="stroke-foreground/40" strokeWidth={3} strokeDasharray="6 5" />
       ))}
-      <rect x={hub.x - 14} y={hub.y - 14} width={28} height={28} className="fill-[#FF3300] stroke-foreground" strokeWidth={3} />
+      <rect x={hub.x - 14} y={hub.y - 14} width={28} height={28} className="fill-primary/60 stroke-foreground" strokeWidth={3} />
       {nodes.map((n, i) => (
-        <circle key={i} cx={n.x} cy={n.y} r={10} className="fill-[#0044FF] stroke-foreground" strokeWidth={3} />
+        <circle key={i} cx={n.x} cy={n.y} r={10} className="fill-primary stroke-foreground" strokeWidth={3} />
       ))}
       {outs.map((o, i) => (
         <rect key={i} x={o.x - 8} y={o.y - 8} width={16} height={16} className="fill-background stroke-foreground" strokeWidth={3} />
@@ -86,7 +87,7 @@ const MedicalRetrieval = () => (
     ))}
     <path d="M 120 44 L 180 44" className="stroke-foreground" strokeWidth={3} />
     <path d="M 172 36 L 182 44 L 172 52" className="stroke-foreground" strokeWidth={3} fill="none" />
-    <rect x={196} y={20} width={100} height={48} className="fill-[#0044FF] stroke-foreground" strokeWidth={3} />
+    <rect x={196} y={20} width={100} height={48} className="fill-primary stroke-foreground" strokeWidth={3} />
     {/* medical cross */}
     <rect x={214} y={38} width={20} height={8} className="fill-background" />
     <rect x={220} y={32} width={8} height={20} className="fill-background" />
@@ -104,8 +105,8 @@ const Spectrogram = () => {
     const v = (c * 7 + r * 13 + ((c * r) % 5) * 11) % 10;
     const signal = r === 2 && c >= 5 && c <= 12;
     const strong = signal && c >= 7 && c <= 10;
-    if (strong) return 'fill-[#FF3300]';
-    if (signal) return 'fill-[#0044FF]';
+    if (strong) return 'fill-foreground/70';
+    if (signal) return 'fill-primary';
     if (v > 7) return 'fill-foreground/50';
     if (v > 5) return 'fill-foreground/25';
     return 'fill-foreground/10';
@@ -130,12 +131,38 @@ const TimeSeries = () => {
   const band = `M 190 46 L 220 24 L 250 32 L 285 12 L 285 34 L 250 44 L 220 40 L 190 50 Z`;
   return (
     <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="w-full h-full" aria-hidden="true" preserveAspectRatio="none">
-      <path d={band} className="fill-[#FF3300]/25" />
-      <path d={line} className="stroke-[#0044FF]" strokeWidth={4} fill="none" />
+      <path d={band} className="fill-primary/20" />
+      <path d={line} className="stroke-primary" strokeWidth={4} fill="none" />
       {pts.map((p, i) => (
         <rect key={i} x={p[0] - 4} y={p[1] + (i % 3 === 0 ? 8 : 12)} width={8} height={8} className="fill-foreground" />
       ))}
       <line x1={190} y1={4} x2={190} y2={VIEW_H - 4} className="stroke-foreground/40" strokeWidth={2} strokeDasharray="5 5" />
+    </svg>
+  );
+};
+
+/** 06 — ESG 대시보드: E / S / G 3단 KPI 막대 + 순환(자원 재순환)을 암시하는 얇은 원호 */
+const EsgKpi = () => {
+  const baseline = VIEW_H - 14;
+  const bars = [
+    { x: 40, h: 54, cls: 'fill-primary' },
+    { x: 84, h: 38, cls: 'fill-primary/60' },
+    { x: 128, h: 66, cls: 'fill-foreground/70' },
+  ];
+  const arc = { cx: 248, cy: 48, r: 28 };
+  // three-quarter circle, clockwise from the top to the left point
+  const arcPath = `M ${arc.cx} ${arc.cy - arc.r} A ${arc.r} ${arc.r} 0 1 1 ${arc.cx - arc.r} ${arc.cy}`;
+  // chevron arrowhead at the end of the arc, pointing up (direction of travel)
+  const head = `M ${arc.cx - arc.r - 6} ${arc.cy + 4} L ${arc.cx - arc.r} ${arc.cy - 5} L ${arc.cx - arc.r + 6} ${arc.cy + 4}`;
+  return (
+    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="w-full h-full" aria-hidden="true" preserveAspectRatio="none">
+      <line x1={24} y1={baseline} x2={168} y2={baseline} className="stroke-foreground/30" strokeWidth={2} />
+      {bars.map((b, i) => (
+        <rect key={i} x={b.x} y={baseline - b.h} width={24} height={b.h} className={b.cls} />
+      ))}
+      <path d={arcPath} className="stroke-foreground/50" strokeWidth={2} fill="none" />
+      <path d={head} className="stroke-foreground/50" strokeWidth={2} fill="none" />
+      <circle cx={arc.cx} cy={arc.cy} r={4} className="fill-primary" />
     </svg>
   );
 };
@@ -146,6 +173,7 @@ const MOTIFS: Record<MotifKind, { node: React.ReactNode; label: string }> = {
   medical: { node: <MedicalRetrieval />, label: 'Retrieval-First' },
   spectrogram: { node: <Spectrogram />, label: 'Mel-Spectrogram' },
   timeseries: { node: <TimeSeries />, label: 'Forecast + Ensemble' },
+  esg: { node: <EsgKpi />, label: 'KPI · E / S / G' },
 };
 
 export type { MotifKind };
@@ -153,11 +181,11 @@ export type { MotifKind };
 export default function ProjectGraphic({ kind, className = '' }: { kind: MotifKind; className?: string }) {
   const motif = MOTIFS[kind];
   return (
-    <div className={`border-4 border-foreground bg-background ${className}`} data-testid={`graphic-${kind}`}>
-      <div className="h-20 md:h-24 px-2 py-1.5">{motif.node}</div>
-      <div className="border-t-4 border-foreground px-3 py-1 text-[10px] md:text-xs font-black uppercase tracking-widest flex items-center justify-between gap-2">
+    <div className={`border border-border bg-muted/30 ${className}`} data-testid={`graphic-${kind}`}>
+      <div className="h-16 md:h-20 px-2 py-1.5">{motif.node}</div>
+      <div className="border-t border-border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground flex items-center justify-between gap-2">
         <span>{motif.label}</span>
-        <span className="w-2.5 h-2.5 bg-[#FF3300] shrink-0" />
+        <span className="w-1.5 h-1.5 bg-primary shrink-0" />
       </div>
     </div>
   );
