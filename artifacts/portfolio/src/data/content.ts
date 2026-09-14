@@ -828,6 +828,9 @@ export const UI = {
   langToggleAria: l('English', '한국어'),
   emailAria: l('이메일 보내기', 'Send an email'),
   githubAria: l('GitHub 프로필', 'GitHub profile'),
+  phoneAria: l('전화 걸기', 'Call'),
+  instagramAria: l('Instagram 프로필', 'Instagram profile'),
+  scholarAria: l('Google Scholar 프로필', 'Google Scholar profile'),
   skipToContent: l('본문으로 건너뛰기', 'Skip to content'),
 
   // hero

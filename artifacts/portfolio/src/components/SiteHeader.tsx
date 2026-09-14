@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Mail } from 'lucide-react';
+import { ExternalLink, Github, GraduationCap, Instagram, Mail, Phone } from 'lucide-react';
 import { LINKS, PROFILE, UI } from '@/data/content';
 import { useLang } from '@/i18n/LangContext';
 
@@ -11,9 +11,78 @@ const NAV = [
   { href: '#contact', label: UI.navContact },
 ] as const;
 
-/** Fixed 56px header: wordmark · section anchors (md+) · Live Demo · KO/EN · mail · GitHub. */
+const ICON_LINK = 'inline-flex p-1.5 hover:text-primary transition-colors duration-150';
+const ICON = 'w-[18px] h-[18px]';
+
+/** Fixed 56px header: wordmark · section anchors (lg+) · contact icons (md+) · Live Demo · KO/EN. */
 export default function SiteHeader() {
   const { t, toggle, lang } = useLang();
+
+  const contacts = (
+          <ul role="list" className="hidden md:flex items-center gap-0.5">
+            <li>
+              <a
+                href={LINKS.mailto}
+                aria-label={t(UI.emailAria)}
+                title={LINKS.email}
+                className={ICON_LINK}
+                data-testid="link-header-email"
+              >
+                <Mail className={ICON} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={LINKS.phoneHref}
+                aria-label={t(UI.phoneAria)}
+                title={LINKS.phone}
+                className={ICON_LINK}
+                data-testid="link-header-phone"
+              >
+                <Phone className={ICON} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(UI.githubAria)}
+                title={LINKS.githubLabel}
+                className={ICON_LINK}
+                data-testid="link-header-github"
+              >
+                <Github className={ICON} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(UI.instagramAria)}
+                title="Instagram"
+                className={ICON_LINK}
+                data-testid="link-header-instagram"
+              >
+                <Instagram className={ICON} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={LINKS.scholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(UI.scholarAria)}
+                title="Google Scholar"
+                className={ICON_LINK}
+                data-testid="link-header-scholar"
+              >
+                <GraduationCap className={ICON} aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+  );
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-14 border-b border-border bg-background/90 backdrop-blur">
@@ -32,7 +101,7 @@ export default function SiteHeader() {
           {PROFILE.latinName}
         </a>
 
-        <nav aria-label={t(UI.navAriaLabel)} className="hidden md:flex items-center gap-6">
+        <nav aria-label={t(UI.navAriaLabel)} className="hidden lg:flex items-center gap-5">
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -45,6 +114,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {contacts}
           <a
             href={LINKS.demo}
             target="_blank"
@@ -65,24 +135,6 @@ export default function SiteHeader() {
           >
             {t(UI.langToggleLabel)}
           </button>
-          <a
-            href={LINKS.mailto}
-            aria-label={t(UI.emailAria)}
-            className="hidden sm:inline-flex p-1.5 hover:text-primary transition-colors duration-150"
-            data-testid="link-header-email"
-          >
-            <Mail className="w-5 h-5" aria-hidden="true" />
-          </a>
-          <a
-            href={LINKS.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t(UI.githubAria)}
-            className="hidden sm:inline-flex p-1.5 hover:text-primary transition-colors duration-150"
-            data-testid="link-header-github"
-          >
-            <Github className="w-5 h-5" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </header>

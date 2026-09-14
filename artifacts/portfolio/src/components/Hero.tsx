@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Github, Instagram, Mail, Phone } from 'lucide-react';
+import { ExternalLink, Github, GraduationCap, Instagram, Mail, Phone } from 'lucide-react';
 import profileImg from '@/assets/profile.jpg';
 import { KEYWORDS, LINKS, METRICS, PROFILE, UI } from '@/data/content';
 import { useLang } from '@/i18n/LangContext';
@@ -60,6 +60,18 @@ export default function Hero() {
                 >
                   <Instagram className={CONTACT_ICON} aria-hidden="true" />
                   {t(UI.contactInstagram)}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={LINKS.scholar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={CONTACT}
+                  data-testid="link-hero-contact-scholar"
+                >
+                  <GraduationCap className={CONTACT_ICON} aria-hidden="true" />
+                  {t(UI.contactScholar)}
                 </a>
               </li>
             </ul>
