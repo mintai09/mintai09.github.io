@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Github, Instagram, Mail, Phone } from 'lucide-react';
 import profileImg from '@/assets/profile.jpg';
 import { KEYWORDS, LINKS, METRICS, PROFILE, UI } from '@/data/content';
 import { useLang } from '@/i18n/LangContext';
@@ -8,6 +8,8 @@ import { useLang } from '@/i18n/LangContext';
 const rise = (i: number): React.CSSProperties => ({ '--i': i } as React.CSSProperties);
 
 const H1 = 'mt-3 text-[clamp(2.5rem,5.5vw,4.5rem)] tracking-[-0.03em] leading-[1.05]';
+const CONTACT = 'inline-flex items-center gap-1.5 hover:text-primary transition-colors duration-150';
+const CONTACT_ICON = 'w-4 h-4 shrink-0';
 
 /**
  * Masthead: kicker → name → deck → keyword byline → two buttons → metrics strip,
@@ -21,14 +23,49 @@ export default function Hero() {
     <section id="top" className="scroll-mt-20 pt-28 pb-14 md:pt-36 md:pb-20 border-b-2 border-foreground">
       <div className="max-w-6xl mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8 min-w-0">
-          <p
-            className="hero-rise font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
-            style={rise(0)}
-          >
-            {t(PROFILE.kicker)}
-          </p>
+          <div className="hero-rise" style={rise(0)}>
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">{t(PROFILE.kicker)}</p>
+            <ul role="list" className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
+              <li>
+                <a href={LINKS.mailto} className={CONTACT} data-testid="link-hero-contact-email">
+                  <Mail className={CONTACT_ICON} aria-hidden="true" />
+                  {LINKS.email}
+                </a>
+              </li>
+              <li>
+                <a href={LINKS.phoneHref} className={CONTACT} data-testid="link-hero-contact-phone">
+                  <Phone className={CONTACT_ICON} aria-hidden="true" />
+                  {LINKS.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={LINKS.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={CONTACT}
+                  data-testid="link-hero-contact-github"
+                >
+                  <Github className={CONTACT_ICON} aria-hidden="true" />
+                  {LINKS.githubLabel}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={CONTACT}
+                  data-testid="link-hero-contact-instagram"
+                >
+                  <Instagram className={CONTACT_ICON} aria-hidden="true" />
+                  {t(UI.contactInstagram)}
+                </a>
+              </li>
+            </ul>
+          </div>
 
-          <div className="hero-rise" style={rise(1)}>
+          <div className="hero-rise mt-6" style={rise(1)}>
             {lang === 'ko' ? (
               <>
                 <h1 className={`${H1} font-bold`} lang="ko" data-testid="text-hero-name">
