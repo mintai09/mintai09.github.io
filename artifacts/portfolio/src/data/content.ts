@@ -292,26 +292,8 @@ export const PROJECTS: readonly Project[] = [
     links: [{ label: l('KCI 논문', 'KCI paper'), href: DOI.kci2025 }],
   },
   {
-    id: 'sorisori-aicc',
-    eyebrow: '02 · INTENT → RAG',
-    title: l('다국어 LLM AICC "소리소리"', 'Multilingual LLM AI contact center "SoriSori" (소리소리)'),
-    subtitle: l('외국인 근로자 금융 처리', 'Banking services for foreign workers'),
-    desc: l(
-      '다국어 LLM 기반 의도 분석과 RAG 지식 검색을 활용한 Agent 단위 업무 흐름(인증·조회·처리) 자동화.',
-      'Agent-level automation of banking workflows — authentication, inquiry and processing — driven by multilingual LLM intent analysis and RAG knowledge retrieval.',
-    ),
-    results: ll(
-      ['응답 지연 75% 단축', '최우수상 · 서울시장상 (2024 새싹(SeSAC) 해커톤)'],
-      ['75% lower response latency', "First Prize · Seoul Mayor's Award (2024 SeSAC Hackathon)"],
-    ),
-    role: l('시스템 아키텍처 설계 및 파이프라인 구현', 'System architecture design and pipeline implementation'),
-    tech: ['LLM Intent Analysis', 'RAG', 'Agent Workflow'],
-    motif: 'rag',
-    links: [{ label: l('수상', 'Award'), href: '#awards-sesac-2024' }],
-  },
-  {
     id: 'medical-rag',
-    eyebrow: '03 · RETRIEVAL-FIRST',
+    eyebrow: '02 · RETRIEVAL-FIRST',
     title: l('의료 LLM 질의응답 시스템', 'Medical LLM question-answering system'),
     subtitle: l('Synerin AI Research', 'Synerin AI Research'),
     desc: l(
@@ -328,7 +310,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'transformer-acoustic',
-    eyebrow: '04 · MEL-SPECTROGRAM',
+    eyebrow: '03 · MEL-SPECTROGRAM',
     title: l('소음 환경 변압기 음향 진단', 'Acoustic diagnosis of transformers in noisy environments'),
     subtitle: l('실환경 노이즈에 강건한 신호처리 딥러닝', 'Signal-processing deep learning that holds up to real-world noise'),
     desc: l(
@@ -346,7 +328,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'timeseries-ensemble',
-    eyebrow: '05 · FORECAST + ENSEMBLE',
+    eyebrow: '04 · FORECAST + ENSEMBLE',
     title: l('시계열 예측 & 앙상블', 'Time-series forecasting & ensembles'),
     subtitle: l('오측정(Mismeasurement) 환경 대응', 'Built for mismeasurement environments'),
     desc: l(
@@ -367,7 +349,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'esg-dashboard',
-    eyebrow: '06 · ESG / DASHBOARD',
+    eyebrow: '05 · ESG / DASHBOARD',
     title: l('코끼리공장 ESG 대시보드', 'Elephant Factory (코끼리공장) ESG Dashboard'),
     subtitle: l('장난감 순환 캠페인 성과 모니터링', 'Impact monitoring for a toy-circulation campaign'),
     desc: l(
