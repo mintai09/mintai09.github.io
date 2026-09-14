@@ -11,14 +11,15 @@ export default function Awards() {
 
   // Pending awards stay hidden in production until the owner confirms them.
   const visible = AWARDS.filter((a) => !a.pending || import.meta.env.DEV);
+  const count = AWARDS.filter((a) => !a.pending).length;
 
   const aside = (
-    <p className="mt-3 font-mono text-xs text-muted-foreground">{fmt(UI.awardsCount, { n: visible.length })}</p>
+    <p className="mt-3 text-xs text-muted-foreground">{fmt(UI.awardsCount, { n: count })}</p>
   );
 
   return (
     <Section id="awards" num="05" title={UI.secAwards} aside={aside}>
-      <ol>
+      <ol role="list">
         {visible.map((award, i) => {
           const linkLabel = (
             <>
@@ -48,13 +49,18 @@ export default function Awards() {
                     data-testid={`link-award-${i}`}
                   >
                     <span className="font-semibold text-primary">{t(award.tier)}</span>
-                    <span className="text-muted-foreground"> · </span>
+                    <span className="text-muted-foreground" aria-hidden="true">
+                      {' · '}
+                    </span>
                     <span className="font-medium">{t(award.event)}</span>
+                    <span className="sr-only"> — {t(award.hrefLabel)}</span>
                   </a>
                   {award.pending && <span className="text-muted-foreground"> {t(UI.awardsPending)}</span>}
                 </p>
-                {award.detail && <p className="mt-1 text-sm text-muted-foreground break-keep">{t(award.detail)}</p>}
-                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                {award.detail && (
+                  <p className="mt-1 text-[0.9375rem] text-muted-foreground leading-[1.7] break-keep">{t(award.detail)}</p>
+                )}
+                <p className="mt-1 text-xs text-muted-foreground">
                   {t(award.org)} · {t(award.date)}
                   {award.extra && (
                     <>
@@ -71,12 +77,12 @@ export default function Awards() {
                     </>
                   )}
                 </p>
-                <p className="md:hidden mt-1 font-mono text-xs text-muted-foreground">
+                <p className="md:hidden mt-1 text-xs text-muted-foreground" aria-hidden="true">
                   <span className="inline-flex items-center gap-1">{linkLabel}</span>
                 </p>
               </div>
 
-              <span className="hidden md:inline-flex self-center font-mono text-xs text-muted-foreground items-center gap-1">
+              <span className="hidden md:inline-flex self-center text-xs text-muted-foreground items-center gap-1" aria-hidden="true">
                 {linkLabel}
               </span>
             </li>
@@ -101,7 +107,7 @@ export default function Awards() {
             className={cn(i === PRESS.length - 1 && 'border-b')}
           >
             <p className="font-medium break-keep">{t(item.label)}</p>
-            <p className="mt-1 text-sm text-muted-foreground break-keep">{t(item.desc)}</p>
+            <p className="mt-1 text-sm text-muted-foreground leading-[1.7] break-keep">{t(item.desc)}</p>
           </Row>
         ))}
       </div>

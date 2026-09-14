@@ -29,13 +29,13 @@ function DomesticRow({ paper, index, last }: { paper: DomesticPaper; index: numb
 
   return (
     <div
-      className={cn('grid grid-cols-[3.5rem_1fr] gap-x-4 py-4 border-t border-border', last && 'border-b')}
+      className={cn('grid grid-cols-[3.5rem_1fr] gap-x-4 py-4 md:py-5 border-t border-border -mx-2 px-2', last && 'border-b')}
       data-testid={`domestic-paper-${index}`}
     >
       <span className="font-mono text-xs text-muted-foreground tabular-nums pt-1">{paper.year}</span>
       <div className="min-w-0">
         <div>
-          <span className="inline-flex border border-border px-1.5 py-0.5 font-mono text-[10px] mr-2 align-middle">
+          <span className="inline-flex border border-border px-1.5 py-0.5 font-mono text-[11px] mr-2 align-middle">
             {t(KIND_LABEL[paper.kind])}
           </span>
           {paper.link ? (
@@ -43,7 +43,7 @@ function DomesticRow({ paper, index, last }: { paper: DomesticPaper; index: numb
               href={paper.link}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(titleClass, 'hover:text-primary transition-colors duration-150')}
+              className={cn(titleClass, 'underline decoration-border underline-offset-4 hover:text-primary hover:decoration-current transition-colors duration-150')}
               data-testid={`link-domestic-paper-${index}`}
             >
               {title}
@@ -52,8 +52,12 @@ function DomesticRow({ paper, index, last }: { paper: DomesticPaper; index: numb
             <span className={titleClass}>{title}</span>
           )}
         </div>
-        {lang === 'en' && <p className="mt-0.5 text-xs text-muted-foreground">{paper.title}</p>}
-        <p className="mt-1 font-mono text-xs text-muted-foreground flex flex-wrap gap-x-2">
+        {lang === 'en' && (
+          <p className="mt-0.5 text-xs text-muted-foreground" lang="ko">
+            {paper.title}
+          </p>
+        )}
+        <p className="mt-1 text-xs text-muted-foreground flex flex-wrap gap-x-2">
           <span>{t(paper.venue)}</span>
           <span aria-hidden="true">·</span>
           <span>{t(paper.category)}</span>
@@ -70,7 +74,7 @@ function DomesticRow({ paper, index, last }: { paper: DomesticPaper; index: numb
             </>
           )}
         </p>
-        <p className="mt-1 text-sm text-muted-foreground break-keep">{t(paper.summary)}</p>
+        <p className="mt-1 text-[0.9375rem] text-muted-foreground leading-[1.7] break-keep">{t(paper.summary)}</p>
       </div>
     </div>
   );
@@ -90,7 +94,7 @@ export default function Publications() {
   const rest = PAPERS_DOMESTIC.slice(VISIBLE_DOMESTIC);
 
   const aside = (
-    <p className="mt-3 font-mono text-xs text-muted-foreground leading-[1.8]">
+    <p className="mt-3 text-xs text-muted-foreground leading-[1.8]">
       {fmt(UI.pubsSummarySci, { n: PAPERS_SCI.length, f: sciFirst })}
       <br />
       {fmt(UI.pubsSummaryDomestic, { n: PAPERS_DOMESTIC.length, k: kci, c: conf, t: thesis })}
@@ -99,10 +103,10 @@ export default function Publications() {
         href={LINKS.scholar}
         target="_blank"
         rel="noopener noreferrer"
-        className="underline underline-offset-4 hover:text-foreground transition-colors duration-150"
+        className="underline underline-offset-4 hover:text-primary transition-colors duration-150"
         data-testid="link-highlight-3"
       >
-        {t(UI.pubsScholar)} ↗
+        {t(UI.pubsScholar)} <span aria-hidden="true">↗</span>
       </a>
     </p>
   );
@@ -124,8 +128,9 @@ export default function Publications() {
             target="_blank"
             rel="noopener noreferrer"
             data-testid={`link-sci-paper-${i}`}
+            aria-label={paper.title}
             className={cn(
-              'grid grid-cols-1 md:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-2 py-5 border-t border-border hover:bg-muted/60 transition-colors duration-150 -mx-2 px-2',
+              'grid grid-cols-1 md:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-2 py-4 md:py-5 border-t border-border hover:bg-muted/60 transition-colors duration-150 -mx-2 px-2',
               i === PAPERS_SCI.length - 1 && 'border-b',
             )}
           >
@@ -134,16 +139,18 @@ export default function Publications() {
               <span className="block mt-1.5 font-mono text-xs text-muted-foreground">{paper.year}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-[1.0625rem] md:text-lg font-semibold leading-[1.35]">{paper.title}</p>
-              <p className="mt-1.5 text-sm text-muted-foreground leading-[1.6] break-keep">{t(paper.summary)}</p>
-              <p className="mt-2 font-mono text-xs text-muted-foreground flex flex-wrap gap-x-3">
+              <p className="text-[1.0625rem] md:text-lg font-semibold leading-[1.35]" lang="en">
+                {paper.title}
+              </p>
+              <p className="mt-1.5 text-[0.9375rem] text-muted-foreground leading-[1.7] break-keep">{t(paper.summary)}</p>
+              <p className="mt-2 text-xs text-muted-foreground flex flex-wrap gap-x-3">
                 <span>{t(paper.category)}</span>
                 {paper.role === 'first' ? (
                   <span className="text-primary font-medium">{t(UI.pubsFirstAuthor)}</span>
                 ) : (
                   <span>{t(UI.pubsCoAuthor)}</span>
                 )}
-                <span className="ml-auto inline-flex items-center gap-1">
+                <span className="ml-auto inline-flex items-center gap-1 font-mono">
                   {t(UI.pubsDoi)}
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </span>
@@ -174,7 +181,7 @@ export default function Publications() {
             </CollapsibleContent>
             <CollapsibleTrigger
               data-testid="button-domestic-papers"
-              className="w-full flex items-center justify-between py-3 border-t border-b border-border text-sm font-medium hover:text-primary transition-colors duration-150"
+              className="w-full flex items-center justify-between py-3 border-t border-b border-border text-sm font-medium hover:text-primary transition-colors duration-150 -mx-2 px-2 box-content"
             >
               <span>{open ? t(UI.pubsLess) : fmt(UI.pubsMore, { n: rest.length, range: yearRange(rest) })}</span>
               <ChevronDown

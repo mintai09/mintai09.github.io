@@ -7,7 +7,7 @@ import { useLang } from '@/i18n/LangContext';
 /** Delay index (0..4) for the one-shot `.hero-rise` load animation; CSS multiplies `--i` by 60ms. */
 const rise = (i: number): React.CSSProperties => ({ '--i': i } as React.CSSProperties);
 
-const H1 = 'mt-3 text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold tracking-[-0.03em] leading-[1.05]';
+const H1 = 'mt-3 text-[clamp(2.5rem,5.5vw,4.5rem)] tracking-[-0.03em] leading-[1.05]';
 
 /**
  * Masthead: kicker → name → deck → keyword byline → two buttons → metrics strip,
@@ -18,7 +18,7 @@ export default function Hero() {
   const { t, lang } = useLang();
 
   return (
-    <section id="top" className="pt-28 pb-14 md:pt-36 md:pb-20 border-b-2 border-foreground">
+    <section id="top" className="scroll-mt-20 pt-28 pb-14 md:pt-36 md:pb-20 border-b-2 border-foreground">
       <div className="max-w-6xl mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8 min-w-0">
           <p
@@ -31,19 +31,21 @@ export default function Hero() {
           <div className="hero-rise" style={rise(1)}>
             {lang === 'ko' ? (
               <>
-                <h1 className={H1} data-testid="text-hero-name">
+                <h1 className={`${H1} font-bold`} lang="ko" data-testid="text-hero-name">
                   {PROFILE.name.ko}
                 </h1>
-                <p className="font-display font-medium text-2xl md:text-3xl text-muted-foreground">
+                <p className="font-display font-medium text-2xl md:text-3xl text-muted-foreground" lang="en">
                   {PROFILE.latinName}
                 </p>
               </>
             ) : (
               <>
-                <h1 className={`${H1} font-display`} data-testid="text-hero-name">
+                <h1 className={`${H1} font-display font-semibold`} lang="en" data-testid="text-hero-name">
                   {PROFILE.latinName}
                 </h1>
-                <p className="font-medium text-2xl md:text-3xl text-muted-foreground">{PROFILE.name.ko}</p>
+                <p className="font-medium text-2xl md:text-3xl text-muted-foreground" lang="ko">
+                  {PROFILE.name.ko}
+                </p>
               </>
             )}
           </div>
@@ -61,7 +63,7 @@ export default function Hero() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={LINKS.mailto}
-                className="inline-flex items-center bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium hover:bg-primary/90 transition-colors duration-150"
+                className="inline-flex items-center bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium transition-colors duration-150"
                 data-testid="link-hero-email"
               >
                 {t(UI.heroEmail)}
@@ -81,7 +83,7 @@ export default function Hero() {
             <div className="mt-10 pt-6 border-t border-border grid grid-cols-2 md:grid-cols-4 gap-6">
               {METRICS.map((m, i) => (
                 <div key={i} data-testid={`metric-${i}`}>
-                  <p className="font-display font-semibold text-4xl md:text-5xl tabular-nums leading-none">{m.value}</p>
+                  <p className="font-display font-semibold text-[2.5rem] md:text-5xl tabular-nums leading-none">{m.value}</p>
                   <p className="mt-2 text-sm text-muted-foreground">{t(m.label)}</p>
                   {m.sub && <p className="text-xs text-muted-foreground">{t(m.sub)}</p>}
                 </div>
@@ -100,7 +102,7 @@ export default function Hero() {
             className="w-28 h-28 lg:w-full lg:h-auto lg:max-w-[280px] object-cover aspect-square lg:aspect-[4/5] border border-border bg-muted"
             data-testid="img-profile"
           />
-          <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+          <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
             {PROFILE.photoCaption}
           </figcaption>
         </figure>

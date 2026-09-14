@@ -13,7 +13,7 @@ const NAV = [
 
 /** Fixed 56px header: wordmark · section anchors (md+) · Live Demo · KO/EN · mail · GitHub. */
 export default function SiteHeader() {
-  const { t, toggle } = useLang();
+  const { t, toggle, lang } = useLang();
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-14 border-b border-border bg-background/90 backdrop-blur">
@@ -37,7 +37,7 @@ export default function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+              className="text-sm text-muted-foreground hover:text-primary transition-colors duration-150"
             >
               {t(item.label)}
             </a>
@@ -57,7 +57,8 @@ export default function SiteHeader() {
           </a>
           <button
             type="button"
-            aria-label={t(UI.langToggleAria)}
+            aria-label={`${t(UI.langToggleLabel)} · ${t(UI.langToggleAria)}`}
+            lang={lang === 'ko' ? 'en' : 'ko'}
             onClick={toggle}
             className="font-mono text-xs border border-border px-2.5 py-1.5 hover:text-primary transition-colors duration-150"
             data-testid="button-lang-toggle"

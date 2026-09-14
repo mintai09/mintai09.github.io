@@ -14,7 +14,7 @@ export default function Experience() {
           <div
             key={i}
             className={cn(
-              'grid md:grid-cols-[9rem_1fr] gap-x-8 py-5 border-t border-border',
+              'grid md:grid-cols-[9rem_1fr] gap-x-8 py-4 md:py-5 border-t border-border',
               i === EXPERIENCE.length - 1 && 'border-b',
             )}
             data-testid={`row-experience-${i}`}
@@ -25,7 +25,7 @@ export default function Experience() {
                 {t(exp.role)}
                 <span className="font-normal text-muted-foreground"> · {t(exp.org)}</span>
               </h3>
-              <p className="mt-1.5 text-sm md:text-base text-muted-foreground leading-relaxed break-keep">
+              <p className="mt-1.5 text-base text-muted-foreground leading-[1.7] break-keep">
                 {t(exp.desc)}
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function Experience() {
           <div
             key={i}
             className={cn(
-              'grid grid-cols-[3rem_1fr] gap-x-4 py-4 border-t border-border',
+              'grid grid-cols-[3rem_1fr] gap-x-4 py-4 md:py-5 border-t border-border',
               i === NATIONAL_PROJECTS.length - 1 && 'border-b',
             )}
             data-testid={`row-national-project-${i}`}
@@ -50,7 +50,7 @@ export default function Experience() {
             </span>
             <div className="min-w-0">
               <p className="font-medium break-keep">{t(np.title)}</p>
-              <p className="mt-1 text-sm text-muted-foreground break-keep">{t(np.desc)}</p>
+              <p className="mt-1 text-sm text-muted-foreground leading-[1.7] break-keep">{t(np.desc)}</p>
             </div>
           </div>
         ))}

@@ -29,13 +29,13 @@ export function Row({ left, children, right, href, testId, className }: RowProps
       <div className="min-w-0">
         {children}
         {right != null && (
-          <p className="md:hidden mt-1 font-mono text-xs text-muted-foreground">
+          <p className="md:hidden mt-1 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1">{right}</span>
           </p>
         )}
       </div>
       {right != null && (
-        <span className="hidden md:inline-flex self-center font-mono text-xs text-muted-foreground items-center gap-1">
+        <span className="hidden md:inline-flex self-center text-xs text-muted-foreground items-center gap-1">
           {right}
         </span>
       )}

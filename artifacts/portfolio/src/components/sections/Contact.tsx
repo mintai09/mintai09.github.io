@@ -24,10 +24,10 @@ export default function Contact() {
           <div className="grid md:grid-cols-2 gap-10">
             <div>
               <p className="font-display font-medium text-[1.75rem] md:text-[2rem] leading-[1.15]">{t(UI.contactLine)}</p>
-              <p className="mt-4 text-sm text-muted-foreground break-keep">{t(UI.contactIntro)}</p>
+              <p className="mt-4 text-sm text-muted-foreground leading-[1.7] break-keep">{t(UI.contactIntro)}</p>
             </div>
 
-            <ul className="space-y-2 text-base">
+            <ul role="list" className="space-y-2 text-base">
               <li>
                 <a href={LINKS.mailto} className={LINK_CLASS} data-testid="link-contact-email">
                   <Mail className={ICON_CLASS} aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function Contact() {
             </ul>
           </div>
 
-          <p className="mt-10 pt-6 border-t border-border font-mono text-xs text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
+          <p className="mt-10 pt-6 border-t border-border text-xs text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
             <span>
               © {year} {PROFILE.latinName}
             </span>

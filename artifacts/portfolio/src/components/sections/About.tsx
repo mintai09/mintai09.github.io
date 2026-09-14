@@ -24,7 +24,7 @@ export default function About() {
       <blockquote className="border-l-2 border-foreground pl-5 text-2xl md:text-[1.875rem] font-semibold leading-[1.4] break-keep">
         {withBreaks(t(PHILOSOPHY.quote))}
       </blockquote>
-      <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-[44rem] break-keep">
+      <p className="mt-6 text-base md:text-lg text-muted-foreground leading-[1.7] max-w-[44rem] break-keep">
         {t(PHILOSOPHY.statement)}
       </p>
 
@@ -35,7 +35,7 @@ export default function About() {
         {PHILOSOPHY.pillars.map((pillar) => (
           <div key={pillar.title} className="border-t border-border pt-5">
             <h3 className="text-base font-semibold">{pillar.title}</h3>
-            <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed break-keep">
+            <p className="mt-2 text-base text-muted-foreground leading-[1.7] break-keep">
               {t(pillar.body)}
             </p>
           </div>
@@ -48,7 +48,7 @@ export default function About() {
         {FIELDS.map((f, i) => (
           <div key={i} className="border border-border p-5" data-testid={`card-field-${i}`}>
             <h4 className="text-base font-semibold break-keep">{t(f.field)}</h4>
-            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+            <ul role="list" className="mt-3 space-y-1.5 text-sm text-muted-foreground">
               {tl(f.apps).map((app, j) => (
                 <li key={j} className="flex gap-2 break-keep">
                   <span aria-hidden="true" className="shrink-0">
@@ -72,7 +72,7 @@ export default function About() {
               i === STACK_GROUPS.length - 1 && 'border-b',
             )}
           >
-            <span className="font-mono text-xs text-muted-foreground pt-1">{t(group.label)}</span>
+            <span className="text-xs text-muted-foreground pt-1">{t(group.label)}</span>
             <div className="flex flex-wrap gap-1.5">
               {group.items.map((item) => (
                 <span key={item} className="inline-block border border-border px-2 py-0.5 font-mono text-[11px]">

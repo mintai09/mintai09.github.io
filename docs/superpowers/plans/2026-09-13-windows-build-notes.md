@@ -8,11 +8,13 @@
   "lightningcss>lightningcss-win32-x64-msvc": "-"
 ```
 
-```bash
+```powershell
 pnpm install --no-frozen-lockfile
-cd artifacts/portfolio
-PORT=5000 BASE_PATH=/ NODE_ENV=production pnpm run build   # → dist/public
+Set-Location artifacts/portfolio
+$env:PORT='5000'; $env:BASE_PATH='/'; $env:NODE_ENV='production'; pnpm run build   # → dist/public
 ```
+
+주의: Git Bash(MSYS)에서 `BASE_PATH=/`를 넘기면 경로 변환 때문에 `/Program Files/Git/`이 되어 `index.html`의 asset 경로가 깨진다. **PowerShell에서 빌드**하거나 `MSYS_NO_PATHCONV=1`을 붙인다. 빌드 후 `dist/public/index.html`에 `src="/assets/...`인지 반드시 확인.
 
 검증: `pnpm --filter @workspace/portfolio run typecheck`, 번들에 `framer` 문자열 없음, `dist/public/index.html` 존재.
 

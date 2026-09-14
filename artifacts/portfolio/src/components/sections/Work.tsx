@@ -34,14 +34,14 @@ export default function Work() {
             </div>
 
             <div className="min-w-0">
-              <p className="text-base leading-relaxed break-keep">{t(project.desc)}</p>
+              <p className="text-base leading-[1.7] break-keep">{t(project.desc)}</p>
 
               <div className="grid sm:grid-cols-2 gap-8 mt-6">
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
                     {t(UI.workResults)}
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-sm font-medium">
+                  <ul role="list" className="mt-2 space-y-1.5 text-sm font-medium">
                     {tl(project.results).map((result, j) => (
                       <li key={j} className="flex gap-2 break-keep">
                         <span aria-hidden="true" className="shrink-0 text-muted-foreground">
@@ -68,14 +68,16 @@ export default function Work() {
               </div>
 
               {project.links && project.links.length > 0 && (
-                <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
-                  <span>{t(UI.workRelated)} →</span>
+                <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <span>
+                    {t(UI.workRelated)} <span aria-hidden="true">→</span>
+                  </span>
                   {project.links.map((link) =>
                     link.href.startsWith('#') ? (
                       <a
                         key={link.href}
                         href={link.href}
-                        className="inline-flex items-center gap-1 hover:text-primary transition-colors duration-150"
+                        className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-primary hover:decoration-current transition-colors duration-150"
                       >
                         {t(link.label)}
                       </a>
@@ -85,7 +87,7 @@ export default function Work() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-primary transition-colors duration-150"
+                        className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-primary hover:decoration-current transition-colors duration-150"
                       >
                         {t(link.label)}
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -104,12 +106,13 @@ export default function Work() {
         target="_blank"
         rel="noopener noreferrer"
         data-testid="link-demo-cta"
+        aria-label={t(LIVE_DEMO.cta)}
         className="mt-12 block border border-border p-6 md:p-8 hover:bg-muted/60 transition-colors duration-150"
       >
         <p className={cn('font-mono text-xs text-muted-foreground', latinCaps)}>{t(LIVE_DEMO.eyebrow)}</p>
         <h3 className="mt-2 text-lg md:text-xl font-semibold break-keep">{t(LIVE_DEMO.title)}</h3>
-        <p className="mt-2 text-sm text-muted-foreground break-keep">{t(LIVE_DEMO.body)}</p>
-        <span className={cn('mt-4 inline-flex items-center gap-1.5 font-mono text-xs', latinCaps)}>
+        <p className="mt-2 text-sm text-muted-foreground leading-[1.7] break-keep">{t(LIVE_DEMO.body)}</p>
+        <span className={cn('mt-4 inline-flex items-center gap-1.5 text-xs font-medium', latinCaps && 'font-mono', latinCaps)}>
           {t(LIVE_DEMO.cta)}
           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
         </span>

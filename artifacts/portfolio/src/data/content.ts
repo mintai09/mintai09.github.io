@@ -166,7 +166,7 @@ export const PROFILE: Profile = {
 
 /** Hero numbers. `value` is Latin-only (rendered in the display face); the label carries the unit. */
 export const METRICS: readonly Metric[] = [
-  { value: '6+', label: l('년 연구 경력', 'years of research') },
+  { value: '6+', label: l('연구 경력(년)', 'years of research') },
   { value: '4', label: l('SCI(E) 논문', 'SCI(E) papers'), sub: l('제1저자 3편', '3 first-author') },
   { value: '12', label: l('국내 논문', 'domestic papers'), sub: l('KCI · 학회 · 학위논문', 'KCI · conference · thesis') },
   { value: '6', label: l('참여 국가과제', 'national R&D projects') },
@@ -294,7 +294,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'sorisori-aicc',
     eyebrow: '02 · INTENT → RAG',
-    title: l('다국어 LLM AICC "소리소리"', 'Multilingual LLM AI contact center "SoriSori"'),
+    title: l('다국어 LLM AICC "소리소리"', 'Multilingual LLM AI contact center "SoriSori" (소리소리)'),
     subtitle: l('외국인 근로자 금융 처리', 'Banking services for foreign workers'),
     desc: l(
       '다국어 LLM 기반 의도 분석과 RAG 지식 검색을 활용한 Agent 단위 업무 흐름(인증·조회·처리) 자동화.',
@@ -302,7 +302,7 @@ export const PROJECTS: readonly Project[] = [
     ),
     results: ll(
       ['응답 지연 75% 단축', '최우수상 · 서울시장상 (2024 새싹(SeSAC) 해커톤)'],
-      ['75% lower response latency', "Grand Prize · Seoul Mayor's Award (2024 SeSAC Hackathon)"],
+      ['75% lower response latency', "First Prize · Seoul Mayor's Award (2024 SeSAC Hackathon)"],
     ),
     role: l('시스템 아키텍처 설계 및 파이프라인 구현', 'System architecture design and pipeline implementation'),
     tech: ['LLM Intent Analysis', 'RAG', 'Agent Workflow'],
@@ -329,7 +329,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'transformer-acoustic',
     eyebrow: '04 · MEL-SPECTROGRAM',
-    title: l('소음 환경 변압기 음향 진단', 'Acoustic transformer diagnosis in noisy environments'),
+    title: l('소음 환경 변압기 음향 진단', 'Acoustic diagnosis of transformers in noisy environments'),
     subtitle: l('실환경 노이즈에 강건한 신호처리 딥러닝', 'Signal-processing deep learning that holds up to real-world noise'),
     desc: l(
       '실제 소음이 섞인 변압기 음향 신호에서 이상 전압을 진단. Mel-Spectrogram 변환, U-Net 노이즈 억제, CNN 분류로 이어지는 파이프라인을 실측 테스트베드에서 검증.',
@@ -368,7 +368,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'esg-dashboard',
     eyebrow: '06 · ESG / DASHBOARD',
-    title: l('코끼리공장 ESG 대시보드', 'Elephant Factory ESG Dashboard'),
+    title: l('코끼리공장 ESG 대시보드', 'Elephant Factory (코끼리공장) ESG Dashboard'),
     subtitle: l('장난감 순환 캠페인 성과 모니터링', 'Impact monitoring for a toy-circulation campaign'),
     desc: l(
       '장난감 순환 캠페인의 ESG 성과를 실시간으로 모니터링하고 분석하는 웹 대시보드 시스템. 3-Tier KPI 체계로 4개 파트너 기업의 환경·사회·지배구조 성과를 측정 및 시각화.',
@@ -379,12 +379,14 @@ export const PROJECTS: readonly Project[] = [
         '3-Tier KPI 측정 시스템 구축 (E+S+G 100점 만점 체계)',
         'ESG 시뮬레이터 개발로 캠페인 기획 지원',
         'GitHub Actions CI/CD 파이프라인 구축',
+        '반응형 웹 디자인으로 전 기기 최적화',
         'AI 챗봇 연동 및 만족도 조사 시스템 구현',
       ],
       [
         'Three-tier KPI measurement system (E + S + G on a 100-point scale)',
         'ESG simulator to support campaign planning',
         'GitHub Actions CI/CD pipeline',
+        'Responsive design optimized for every device',
         'AI chatbot integration and a satisfaction-survey system',
       ],
     ),
@@ -579,11 +581,11 @@ export const PAPERS_DOMESTIC: readonly DomesticPaper[] = [
   {
     title: '드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템',
     titleEn: 'A Rule-Based Unmanned Coffee Ordering System for Drive-Through Environments',
-    venue: l('한국컴퓨터종합학술대회 (KCC)', 'KIISE Korea Computer Congress (KCC) 2024'),
+    venue: l('한국컴퓨터종합학술대회 (KCC)', 'KIISE Korea Computer Congress (KCC)'),
     year: '2024',
     kind: 'conference',
     category: CAT.voice,
-    award: l('우수발표논문상', 'Best Presentation Paper Award'),
+    award: l('우수발표논문상', 'Outstanding Presentation Paper Award'),
     summary: l(
       '규칙 기반 98.7% vs LLM 97.5% 정확도, 순방향 추론으로 처리 속도 약 7천 배 개선',
       'Rule-based 98.7% vs. LLM 97.5% accuracy; forward-chaining inference runs ~7,000× faster',
@@ -606,7 +608,7 @@ export const PAPERS_DOMESTIC: readonly DomesticPaper[] = [
   {
     title: '임베디드 환경에서 딥러닝 기반 디지털 헬스케어 시스템의 성능 비교: Jetson TX2 NX와 Raspberry Pi 4',
     titleEn: 'Performance Comparison of Deep-Learning-Based Digital Healthcare Systems in Embedded Environments: Jetson TX2 NX vs. Raspberry Pi 4',
-    venue: l('한국정보기술학회 추계 종합학술대회', 'KIIT Autumn Conference 2023'),
+    venue: l('한국정보기술학회 추계 종합학술대회', 'KIIT Autumn Conference'),
     year: '2023',
     kind: 'conference',
     category: CAT.medicalAi,
@@ -632,7 +634,7 @@ export const PAPERS_DOMESTIC: readonly DomesticPaper[] = [
   {
     title: '임상시험 참여의 적격성 판독을 위한 NLP 기반 전문가 시스템',
     titleEn: 'An NLP-Based Expert System for Clinical-Trial Eligibility Screening',
-    venue: l('한국컴퓨터종합학술대회 (KCC)', 'KIISE Korea Computer Congress (KCC) 2022'),
+    venue: l('한국컴퓨터종합학술대회 (KCC)', 'KIISE Korea Computer Congress (KCC)'),
     year: '2022',
     kind: 'conference',
     category: CAT.medicalNlp,
@@ -658,7 +660,7 @@ export const PAPERS_DOMESTIC: readonly DomesticPaper[] = [
   {
     title: 'U-net 기반 멜-스펙트로그램을 이용한 배전용 변압기의 배경 소리 제거',
     titleEn: 'Background-Sound Removal for Distribution Transformers Using a U-Net on Mel-Spectrograms',
-    venue: l('한국컴퓨터종합학술대회 (KCC)', 'KIISE Korea Computer Congress (KCC) 2021'),
+    venue: l('한국컴퓨터종합학술대회 (KCC)', 'KIISE Korea Computer Congress (KCC)'),
     year: '2021',
     kind: 'conference',
     category: CAT.acoustic,
@@ -762,7 +764,7 @@ export const AWARDS: readonly Award[] = [
   {
     id: 'blaybus-2026',
     year: '2026',
-    tier: l('최우수상', 'Grand Prize'),
+    tier: l('최우수상', 'First Prize'),
     event: l('제4회 2026 블레이버스 MVP 개발 해커톤', '4th Blaybus MVP Development Hackathon 2026'),
     detail: l(
       "팀 '무궁화' — 실제 창업 아이템 기획서 기반 10일 웹 MVP 구현·시연",
@@ -776,9 +778,9 @@ export const AWARDS: readonly Award[] = [
   {
     id: 'sesac-2024',
     year: '2024',
-    tier: l('최우수상 (서울시장상)', "Grand Prize (Seoul Mayor's Award)"),
+    tier: l('최우수상 (서울시장상)', "First Prize (Seoul Mayor's Award)"),
     event: l('2024 새싹(SeSAC) 해커톤', '2024 SeSAC Hackathon (새싹 해커톤)'),
-    detail: l("다국어 LLM AICC '소리소리'", "'SoriSori', a multilingual LLM AI contact center"),
+    detail: l("다국어 LLM AICC '소리소리'", "'SoriSori' (소리소리), a multilingual LLM AI contact center"),
     org: l('서울경제진흥원(SBA)', 'Seoul Business Agency (SBA)'),
     date: l('2024.08', '2024.08'),
     href: 'https://www.yna.co.kr/view/AKR20240802119700004',
@@ -787,7 +789,7 @@ export const AWARDS: readonly Award[] = [
   {
     id: 'kcc-2024',
     year: '2024',
-    tier: l('우수발표논문상', 'Best Presentation Paper Award'),
+    tier: l('우수발표논문상', 'Outstanding Presentation Paper Award'),
     event: l('한국정보과학회 KCC 2024', 'KIISE Korea Computer Congress 2024'),
     detail: l(
       '드라이브 스루 환경에서 규칙 기반 무인 커피 주문 시스템',
@@ -841,7 +843,7 @@ export const UI = {
   navAriaLabel: l('섹션', 'Sections'),
   headerDemo: l('Live Demo', 'Live Demo'),
   langToggleLabel: l('EN', 'KO'),
-  langToggleAria: l('영어로 보기', '한국어로 보기'),
+  langToggleAria: l('English', '한국어'),
   emailAria: l('이메일 보내기', 'Send an email'),
   githubAria: l('GitHub 프로필', 'GitHub profile'),
   skipToContent: l('본문으로 건너뛰기', 'Skip to content'),
@@ -880,7 +882,7 @@ export const UI = {
   pubsSciHeading: l('SCI(E) 국제 학술지', 'SCI(E) journal papers'),
   pubsDomesticHeading: l('국내 논문', 'Domestic papers'),
   pubsSummarySci: l('SCI(E) {n}편 (제1저자 {f}편)', 'SCI(E) {n} papers ({f} first-author)'),
-  pubsSummaryDomestic: l('국내 {n}편 (KCI {k} · 학회 {c} · 학위논문 {t})', 'Domestic {n} (KCI {k} · conference {c} · thesis {t})'),
+  pubsSummaryDomestic: l('국내 {n}편 (KCI {k} · 학회 {c} · 학위논문 {t})', '{n} domestic papers (KCI {k} · conference {c} · thesis {t})'),
   pubsScholar: l('Google Scholar', 'Google Scholar'),
   pubsMore: l('이전 논문 {n}편 더 보기 ({range})', 'Show {n} earlier papers ({range})'),
   pubsLess: l('접기', 'Collapse'),
