@@ -728,6 +728,20 @@ export const AWARDS: readonly Award[] = [
     hrefLabel: l('공모전 페이지', 'Competition page'),
   },
   {
+    id: 'blaybus-2026',
+    year: '2026',
+    tier: l('최우수상', 'First Prize'),
+    event: l('2026 스타트업 영그라운드 MVP 개발 해커톤', '2026 Startup Young Ground MVP Development Hackathon'),
+    detail: l(
+      "팀 '무궁화' — 실제 창업 팀의 아이디어를 웹 MVP로 구현·시연",
+      "Team 'Mugunghwa' (무궁화) — a web MVP built and demoed from a real startup team's idea",
+    ),
+    org: l('강동구청년해냄센터 · 블레이버스(Blaybus)', 'Gangdong Youth Haenaem Center · Blaybus'),
+    date: l('2026.08.01 – 08.20', '2026.08.01 – 08.20'),
+    href: 'https://www.allforyoung.com/posts/84640',
+    hrefLabel: l('공고 페이지', 'Event notice'),
+  },
+  {
     id: 'impact-2026',
     year: '2026',
     tier: l('3위', '3rd place'),
@@ -742,20 +756,6 @@ export const AWARDS: readonly Award[] = [
     hrefLabel: l('기사', 'Article'),
     extra: { label: l('캠퍼스루프 웹', 'CampusLoop web'), href: 'https://campusloop.replit.app/' },
     pending: false,
-  },
-  {
-    id: 'blaybus-2026',
-    year: '2026',
-    tier: l('최우수상', 'First Prize'),
-    event: l('제4회 2026 블레이버스 MVP 개발 해커톤', '4th Blaybus MVP Development Hackathon 2026'),
-    detail: l(
-      "팀 '무궁화' — 실제 창업 아이템 기획서 기반 10일 웹 MVP 구현·시연",
-      "Team 'Mugunghwa' — a 10-day web MVP built and demoed from a real startup brief",
-    ),
-    org: l('어치브모먼트(Blaybus)', 'AchieveMoment (Blaybus)'),
-    date: l('2026.02.01 – 02.12', '2026.02.01 – 02.12'),
-    href: 'https://www.blaybus.com/activities/626/landing',
-    hrefLabel: l('공식 페이지', 'Official page'),
   },
   {
     id: 'sesac-2024',
