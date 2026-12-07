@@ -1,10 +1,12 @@
-import { ExternalLink, Github, GraduationCap, Instagram, Mail, Phone } from 'lucide-react';
+import { ExternalLink, Github, GraduationCap, Instagram, Mail } from 'lucide-react';
 import { LINKS, PROFILE, UI } from '@/data/content';
 import { useLang } from '@/i18n/LangContext';
 
 const NAV = [
   { href: '#about', label: UI.navAbout },
   { href: '#experience', label: UI.navExperience },
+  { href: '#projectv', label: UI.navProjectV },
+  { href: '#video', label: UI.navVideo },
   { href: '#work', label: UI.navWork },
   { href: '#publications', label: UI.navPublications },
   { href: '#awards', label: UI.navAwards },
@@ -19,7 +21,7 @@ export default function SiteHeader() {
   const { t, toggle, lang } = useLang();
 
   const contacts = (
-          <ul role="list" className="hidden md:flex items-center gap-0.5">
+          <ul role="list" className="hidden md:flex lg:hidden xl:flex items-center gap-0.5">
             <li>
               <a
                 href={LINKS.mailto}
@@ -29,17 +31,6 @@ export default function SiteHeader() {
                 data-testid="link-header-email"
               >
                 <Mail className={ICON} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a
-                href={LINKS.phoneHref}
-                aria-label={t(UI.phoneAria)}
-                title={LINKS.phone}
-                className={ICON_LINK}
-                data-testid="link-header-phone"
-              >
-                <Phone className={ICON} aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -101,7 +92,7 @@ export default function SiteHeader() {
           {PROFILE.latinName}
         </a>
 
-        <nav aria-label={t(UI.navAriaLabel)} className="hidden lg:flex items-center gap-5">
+        <nav aria-label={t(UI.navAriaLabel)} className="hidden lg:flex items-center gap-4 xl:gap-5">
           {NAV.map((item) => (
             <a
               key={item.href}

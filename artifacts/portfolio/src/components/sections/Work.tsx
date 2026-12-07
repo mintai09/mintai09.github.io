@@ -12,7 +12,7 @@ export default function Work() {
   const latinCaps = lang === 'en' && 'uppercase tracking-[0.08em]';
 
   return (
-    <Section id="work" num="03" title={UI.secWork} intro={UI.workIntro}>
+    <Section id="work" num="05" title={UI.secWork} intro={UI.workIntro}>
       <div>
         {PROJECTS.map((project, i) => (
           <article

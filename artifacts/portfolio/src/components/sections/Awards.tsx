@@ -18,7 +18,7 @@ export default function Awards() {
   );
 
   return (
-    <Section id="awards" num="05" title={UI.secAwards} aside={aside}>
+    <Section id="awards" num="07" title={UI.secAwards} aside={aside}>
       <ol role="list">
         {visible.map((award, i) => {
           const linkLabel = (
@@ -67,8 +67,7 @@ export default function Awards() {
                       {' · '}
                       <a
                         href={award.extra.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...(award.extra.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                         className="relative z-10 hover:text-primary underline underline-offset-4 transition-colors duration-150"
                         data-testid={`link-award-extra-${i}`}
                       >

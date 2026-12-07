@@ -10,6 +10,7 @@
  * - Lists that are shown newest-first are stored newest-first.
  */
 import type { MotifKind } from '@/components/ProjectGraphic';
+import type { VideoSource } from '@/components/VideoPlayer';
 
 export type Lang = 'ko' | 'en';
 export type L = Readonly<{ ko: string; en: string }>;
@@ -22,11 +23,15 @@ export const ll = (ko: readonly string[], en: readonly string[]): LL => ({ ko, e
 // Identity & links (filled by Task 1)
 // ---------------------------------------------------------------------------
 
+/** Files under `public/` (posters, self-hosted video, stills), resolved against the deploy base path. */
+const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+
 export const LINKS = {
-  email: 'mintai09@gmail.com',
-  mailto: 'mailto:mintai09@gmail.com',
-  phone: '010-7597-7501',
-  phoneHref: 'tel:+821075977501',
+  email: 'mintai@project-v.org',
+  mailto: 'mailto:mintai@project-v.org',
+  projectv: 'https://project-v.org/',
+  projectvLabel: 'project-v.org',
+  projectvWorks: 'https://project-v.org/works/',
   github: 'https://github.com/mintai09',
   githubLabel: 'github.com/mintai09',
   instagram: 'https://www.instagram.com/min___tai/',
@@ -41,7 +46,8 @@ export const KEYWORDS: readonly string[] = [
   'Voice AI',
   'Time-Series Forecasting',
   'Medical AI',
-  'Signal Processing',
+  'AI Video',
+  'Virtual AI Influencer',
 ];
 
 // ---------------------------------------------------------------------------
@@ -153,14 +159,14 @@ export type PressItem = Readonly<{ date: string; label: L; desc: L; href: string
 export const PROFILE: Profile = {
   name: l('김민태', 'Mintai Kim'),
   latinName: 'Mintai Kim',
-  kicker: l('AI Researcher · Deep Learning Engineer · Cheonan, Korea', 'AI Researcher · Deep Learning Engineer · Cheonan, Korea'),
+  kicker: l('AI Researcher · AI Video Creator · Founder, Project V', 'AI Researcher · AI Video Creator · Founder, Project V'),
   tagline: {
-    before: l('논문에 머무르지 않고 ', 'A hands-on researcher who does not stop at papers, but builds '),
-    em: l('실제로 동작하는', 'AI services that actually work'),
-    after: l(' AI 서비스를 만드는 실전형 연구자.', '.'),
+    before: l('논문에 머무르지 않고 ', 'A hands-on researcher who goes beyond papers to make '),
+    em: l('실제로 쓰이는 AI 서비스와 영상', 'AI services and films people actually use'),
+    after: l('을 만드는 실전형 연구자.', '.'),
   },
   photoAlt: l('김민태 프로필 사진', 'Portrait of Mintai Kim'),
-  photoCaption: 'Mintai Kim · Cheonan, KR',
+  photoCaption: 'Mintai Kim · Project V',
   location: l('천안, 대한민국', 'Cheonan, South Korea'),
 };
 
@@ -168,8 +174,8 @@ export const PROFILE: Profile = {
 export const METRICS: readonly Metric[] = [
   { value: '6+', label: l('연구 경력(년)', 'years of research') },
   { value: '4', label: l('SCI(E) 논문', 'SCI(E) papers'), sub: l('제1저자 3편', '3 first-author') },
-  { value: '12', label: l('국내 논문', 'domestic papers'), sub: l('KCI · 학회 · 학위논문', 'KCI · conference · thesis') },
-  { value: '6', label: l('참여 국가과제', 'national R&D projects') },
+  { value: '8', label: l('수상', 'awards'), sub: l('2026년 5건', '5 in 2026') },
+  { value: '7', label: l('버추얼 AI 인플루언서', 'virtual AI influencers'), sub: l('Project V · 서림', 'Project V · SEORIM') },
 ];
 
 // ---------------------------------------------------------------------------
@@ -392,10 +398,321 @@ export const LIVE_DEMO: LiveDemo = {
 };
 
 // ---------------------------------------------------------------------------
+// 03 · Project V (studio) — facts as published on project-v.org and the 2026-11-30 portfolio PDF.
+// Not published here: prices, grant/budget figures, client brand names, internal IP.
+// ---------------------------------------------------------------------------
+
+export type PvProduct = Readonly<{ name: L; desc: L; status: L; href?: string }>;
+export type PvStep = Readonly<{ title: L; body: L }>;
+export type PvMilestone = Readonly<{ date: string; text: L }>;
+export type Still = Readonly<{ src: string; alt: L }>;
+
+export const PV = {
+  lead: l(
+    'Project V는 2026년에 시작한 1인 AI 스튜디오입니다. 버추얼 AI 인플루언서 브랜드 서림(SEORIM)을 기획·운영하며, 이들이 출연하는 영상으로 소상공인과 지역 브랜드를 소개합니다.',
+    'Project V is a one-person AI studio started in 2026. It plans and runs SEORIM, a virtual AI influencer brand, and uses films starring its cast to introduce small businesses and local brands.',
+  ),
+  body: l(
+    '연구에서 다루던 LLM과 딥러닝을 캐릭터·영상·서비스로 옮기는 작업입니다. 기획, AI 이미지·영상·음악 제작, 편집, 다국어판, 홈페이지·SNS 게시, 반응 확인용 시제품 개발까지 직접 맡습니다.',
+    'It is where the LLMs and deep learning from my research become characters, films and services. I handle planning, AI image, video and music production, editing, localisation, publishing on the site and social media, and the prototypes that measure the response.',
+  ),
+  siteShot: asset('pv/site-home.jpg'),
+} as const;
+
+export const PV_PRODUCTS: readonly PvProduct[] = [
+  {
+    name: l('서림 SEORIM', 'SEORIM'),
+    desc: l(
+      '한국 옛이야기 속 존재와 캠퍼스 일상에서 출발한 버추얼 AI 인플루언서 7인. 모델 필름·뮤직비디오·브랜드 영상에 출연하며, 공식 사이트는 한국어·영어·일본어·중국어로 운영.',
+      'Seven virtual AI influencers rooted in Korean folklore and campus life, appearing in model films, music videos and brand films. The official site runs in Korean, English, Japanese and Chinese.',
+    ),
+    status: l('운영 중', 'Live'),
+    href: LINKS.projectv,
+  },
+  {
+    name: l('서림맵', 'Seorim Map'),
+    desc: l(
+      '영상에서 본 가게·장소를 찾아 묻고 길을 찾는 여행 앱. 가게용 쿠폰 발급·사용 확인과 월 보고서를 시험 중.',
+      'A travel app for finding a shop or place seen in a film, asking about it and getting there. Coupon issuing, redemption checks and monthly reports for shops are in testing.',
+    ),
+    status: l('시제품', 'Prototype'),
+    href: 'https://project-v.org/seorim-map/',
+  },
+  {
+    name: l('탈ON', 'TalOn'),
+    desc: l(
+      '하회탈에서 출발한 이야기 도깨비 소담이 안동 여행자의 질문에 답하고, 탈놀이·하루 코스·기념카드로 안동에 더 머물게 하는 모바일 웹. 사실·전설·창작을 구분해 안내.',
+      'A mobile web app in which Sodam, a storytelling dokkaebi inspired by Hahoe masks, answers travellers’ questions about Andong and keeps them longer with a mask play, day routes and keepsake cards. It keeps fact, legend and fiction apart.',
+    ),
+    status: l('2026 안동 창업경진대회 장려상', '2026 Andong Startup Competition, Encouragement Award'),
+    href: '#awards-andong-2026',
+  },
+  {
+    name: l('한편(一篇)', 'Hanpyeon (一篇)'),
+    desc: l(
+      '홍길동전·이순신·심청전 같은 고전과 역사를 그림·음성·선택지로 읽는 인터랙티브 비주얼노벨. 원전 출처를 밝히고 4개 언어 화면을 지원.',
+      'An interactive visual novel for Korean classics and history — Hong Gildong, Yi Sun-sin, Simcheong — told with illustration, voice and choices. Sources are cited; the interface comes in four languages.',
+    ),
+    status: l('베타', 'Beta'),
+    href: 'https://hanpyeon.project-v.org/',
+  },
+  {
+    name: l('굿즈 컬렉션', 'Goods collection'),
+    desc: l(
+      '온서·다설 캐릭터와 민화·자개·단청 모티프로 디자인한 굿즈 시안 12종 — 틴케이스, 병풍, 책갈피, 키링 등.',
+      'Twelve goods concepts built on Onseo, Daseol and folk-painting, mother-of-pearl and dancheong motifs — tin cases, folding screens, bookmarks, key rings and more.',
+    ),
+    status: l('시안', 'Concepts'),
+    href: 'https://project-v.org/goods/',
+  },
+];
+
+/** Marketing design (PDF p.8): content → channel → response. */
+export const PV_FLOW: readonly PvStep[] = [
+  {
+    title: l('콘텐츠', 'Content'),
+    body: l(
+      '캐릭터가 출연하는 홍보 숏폼, 모델 필름, 뮤직비디오, 굿즈 필름. 실사·그림·꼬마형·마스코트 네 가지 모습으로 제작.',
+      'Promo shorts, model films, music videos and goods films starring the cast, made in four looks: realistic, illustrated, chibi and mascot.',
+    ),
+  },
+  {
+    title: l('채널', 'Channels'),
+    body: l(
+      '공식 사이트 project-v.org(4개 언어)와 Instagram @modu_onseo_daseol.',
+      'The official site project-v.org (four languages) and Instagram @modu_onseo_daseol.',
+    ),
+  },
+  {
+    title: l('반응 확인', 'Response'),
+    body: l(
+      '수요조사 설문 36명, 협업 신청 6건, 서림맵 쿠폰 발급·사용 기록과 월 보고서.',
+      'A demand survey with 36 responses, 6 collaboration requests, and Seorim Map coupon records with monthly reports.',
+    ),
+  },
+];
+
+/** Onseo and Daseol in their four looks (PDF p.8). */
+export const PV_CAST: readonly Still[] = [
+  { src: asset('pv/on-real.jpg'), alt: l('온서 — 실사', 'Onseo — realistic') },
+  { src: asset('pv/on-draw.jpg'), alt: l('온서 — 그림', 'Onseo — illustrated') },
+  { src: asset('pv/on-chibi.jpg'), alt: l('온서 — 꼬마형', 'Onseo — chibi') },
+  { src: asset('pv/on-masc.jpg'), alt: l('온서 — 마스코트', 'Onseo — mascot') },
+  { src: asset('pv/da-real.jpg'), alt: l('다설 — 실사', 'Daseol — realistic') },
+  { src: asset('pv/da-draw.jpg'), alt: l('다설 — 그림', 'Daseol — illustrated') },
+  { src: asset('pv/da-chibi.jpg'), alt: l('다설 — 꼬마형', 'Daseol — chibi') },
+  { src: asset('pv/da-masc.jpg'), alt: l('다설 — 마스코트', 'Daseol — mascot') },
+];
+
+/** Newest first. */
+export const PV_MILESTONES: readonly PvMilestone[] = [
+  {
+    date: '2026.11',
+    text: l(
+      '서림 공식 사이트 4개 언어 공개 · 굿즈 시안 12종 · 소담 뮤직비디오 「탈판」 공개',
+      "SEORIM site published in four languages · 12 goods concepts · Sodam's music video 'Talpan' released",
+    ),
+  },
+  {
+    date: '2026.11',
+    text: l('상표 10건 출원 · 수요조사 설문 응답 36명', '10 trademark applications filed · 36 demand-survey responses'),
+  },
+  {
+    date: '2026.11',
+    text: l('탈ON, 2026 안동 창업경진대회 장려상', 'TalOn wins an Encouragement Award at the 2026 Andong Startup Competition'),
+  },
+  {
+    date: '2026.11',
+    text: l(
+      '소상공인 20명에게 협업 제안 · 협업 홍보 영상 3곳 4편 전달 · 책임멘토링 4회',
+      'Collaboration offers to 20 small businesses · 4 promo films delivered to 3 of them · 4 mentoring sessions',
+    ),
+  },
+  {
+    date: '2026.10',
+    text: l('2차 모두의 창업 일반·기술 트랙 참여 시작', 'Joins the general/tech track of the 2nd Modu-ui Changeop (모두의 창업)'),
+  },
+  {
+    date: '2026.09',
+    text: l('project-v.org 첫 공개 · 한편(一篇) 베타 배포', 'project-v.org goes live · Hanpyeon (一篇) beta deployed'),
+  },
+  { date: '2026.08', text: l('Project V 기획 시작', 'Project V planning begins') },
+];
+
+// ---------------------------------------------------------------------------
+// 04 · AI films — only work that is already public or the owner's own award entry.
+// Client collaboration films are counted, not shown (no recorded client consent).
+// ---------------------------------------------------------------------------
+
+export type VideoWork = Readonly<{
+  id: string;
+  aspect: '9:16' | '16:9';
+  source: VideoSource;
+  poster: string;
+  title: L;
+  /** Format · length · year. */
+  meta: L;
+  desc: L;
+  /** Award or result line, shown in the accent colour. */
+  badge?: L;
+  role?: L;
+  href?: string;
+}>;
+
+export type VideoEntry = Readonly<{ date: string; title: L; desc: L }>;
+
+/** The production chain shown above the films. */
+export const VIDEO_PROCESS: readonly Readonly<{ step: L; detail: L }>[] = [
+  { step: l('기획', 'Plan'), detail: l('소재 · 콘티', 'brief · storyboard') },
+  { step: l('생성', 'Generate'), detail: l('AI 이미지 · 영상 · 음악', 'AI image · video · music') },
+  { step: l('편집', 'Edit'), detail: l('컷 · 자막 · 나레이션', 'cut · subtitles · narration') },
+  { step: l('현지화', 'Localise'), detail: l('한 · 영 · 일 다국어판', 'KO · EN · JA versions') },
+  { step: l('게시', 'Release'), detail: l('홈페이지 · SNS', 'site · social') },
+];
+
+export const VIDEOS: readonly VideoWork[] = [
+  {
+    id: 'talpan',
+    aspect: '16:9',
+    source: { kind: 'file', src: 'https://project-v.org/selected-works/talpan-r15.mp4' },
+    poster: asset('video/talpan.jpg'),
+    title: l('소담 「탈판」 뮤직비디오', "Sodam — 'Talpan' music video"),
+    meta: l('뮤직비디오 · 3분 19초 · 163컷 · 2026', 'Music video · 3:19 · 163 cuts · 2026'),
+    desc: l(
+      '탈ON에서 태어난 이야기 도깨비 소담의 전곡 뮤직비디오. 곡을 먼저 만들고 박자에 컷을 맞춰 편집했습니다.',
+      'A full-length music video for Sodam, the storytelling dokkaebi born in TalOn. The song came first; every cut is edited to the beat.',
+    ),
+    role: l('곡 제작 · 콘티 · AI 영상 제작 · 편집', 'Song production · storyboard · AI video · editing'),
+    href: 'https://project-v.org/works/talpan/',
+  },
+  {
+    id: 'green-signal',
+    aspect: '16:9',
+    source: { kind: 'youtube', id: 'v62RdfoGhNw' },
+    poster: asset('video/green-signal.jpg'),
+    title: l('길을 여는 초록 신호', 'The Green Signal That Clears the Way'),
+    meta: l('공공서비스 홍보 영상 · 180초 · 2026', 'Public-service film · 180 s · 2026'),
+    desc: l(
+      '구급차가 교차로에 닿기 전에 신호가 먼저 열리는 경북 상주시 긴급차량 우선신호시스템을 AI 실사 컷과 모션그래픽으로 설명. 나레이션 18개, 오리지널 음악, 한글 자막.',
+      "Explains Sangju's emergency-vehicle signal priority — the light turns green before the ambulance reaches the junction — with AI live-action cuts and motion graphics, 18 narration lines, original music and Korean subtitles.",
+    ),
+    badge: l('행정안전부 AI영상 공모전 수상 후보작', 'Award finalist, Ministry of the Interior and Safety AI video contest'),
+    role: l('기획 · AI 영상 제작 · 모션그래픽 · 편집', 'Planning · AI video · motion graphics · editing'),
+  },
+  {
+    id: 'winter',
+    aspect: '16:9',
+    source: { kind: 'file', src: 'https://project-v.org/selected-works/winter-v07.mp4' },
+    poster: asset('video/winter.jpg'),
+    title: l('온서 「첫눈 오면 줄게」 뮤직비디오', "Onseo — 'First Snow' music video"),
+    meta: l('뮤직비디오 · 3분 16초 · 2026', 'Music video · 3:16 · 2026'),
+    desc: l(
+      '버추얼 AI 인플루언서 온서의 겨울 전곡 뮤직비디오. 일본어판 「初雪が降ったら」도 함께 제작했습니다.',
+      "A full-length winter music video for virtual AI influencer Onseo, also produced in Japanese as '初雪が降ったら'.",
+    ),
+    role: l('곡 제작 · 콘티 · AI 영상 제작 · 편집', 'Song production · storyboard · AI video · editing'),
+    href: LINKS.projectvWorks,
+  },
+  {
+    id: 'gangnam',
+    aspect: '9:16',
+    source: { kind: 'file', src: asset('video/gangnam.mp4') },
+    poster: asset('video/gangnam.jpg'),
+    title: l('그곳은 이미, 여기 강남', "It's Already Here, Gangnam"),
+    meta: l('강남구 홍보 숏폼 · 82초', 'Gangnam promo short · 82 s'),
+    desc: l(
+      '로봇 실증, 배달 로봇, AI 창구, 자율주행 — 강남구의 미래 도시 정책을 주민의 하루로 풀어낸 숏폼.',
+      "Gangnam's future-city policies — robot trials, delivery robots, an AI service desk, self-driving — told as one resident's day.",
+    ),
+    badge: l('장려상 · 강남구청장상', "Encouragement Award · Gangnam Mayor's Award"),
+  },
+  {
+    id: 'onseo-hanbok',
+    aspect: '9:16',
+    source: { kind: 'file', src: 'https://project-v.org/selected-works/onseo-model-r04.mp4' },
+    poster: asset('video/onseo-hanbok.jpg'),
+    title: l('온서 한복 모델 필름', 'Onseo in hanbok'),
+    meta: l('모델 필름 · 28초', 'Model film · 28 s'),
+    desc: l('버추얼 AI 인플루언서가 입는 한복 화보.', 'A hanbok lookbook worn by a virtual AI influencer.'),
+  },
+  {
+    id: 'daseol-fashion',
+    aspect: '9:16',
+    source: { kind: 'file', src: 'https://project-v.org/selected-works/daseol-model-v08.mp4' },
+    poster: asset('video/daseol-fashion.jpg'),
+    title: l('다설 패션 모델 필름', 'Daseol in colour'),
+    meta: l('모델 필름 · 28초', 'Model film · 28 s'),
+    desc: l('패션·음악 캐릭터 다설의 컬러 화보.', 'A colour lookbook for Daseol, the fashion and music character.'),
+  },
+  {
+    id: 'chocolate',
+    aspect: '9:16',
+    source: { kind: 'file', src: 'https://video.project-v.org/media/v21-20261124-five-ad-chocolate.mp4' },
+    poster: asset('video/chocolate.jpg'),
+    title: l('여섯 폭 산수 초콜릿', 'Six-Panel Landscape Chocolate'),
+    meta: l('제품 필름 · 15초', 'Product film · 15 s'),
+    desc: l('서림 굿즈 시안을 위한 제품 광고 예시.', 'A sample product ad for a SEORIM goods concept.'),
+  },
+];
+
+/** Work listed without a player — results pending, client consent pending, or part of a larger submission. */
+export const VIDEO_ENTRIES: readonly VideoEntry[] = [
+  {
+    date: '2026.11',
+    title: l('협업 홍보 숏폼 9편', 'Nine collaboration promo shorts'),
+    desc: l(
+      '모두의 창업 진출 기업과 소상공인 5곳의 제품·서비스 소개 세로 숏폼. 기획, AI 영상, 편집, 자막, 음악까지 한 편으로 완성.',
+      'Vertical shorts introducing products and services for five startups and small businesses — planning, AI video, editing, subtitles and music in one package.',
+    ),
+  },
+  {
+    date: '2026.11',
+    title: l('「The Line」 — 제2회 메디컬코리아 국제의료광고제 출품', "'The Line' — 2nd Medical Korea International Healthcare Ad Festival entry"),
+    desc: l(
+      '외국인 환자가 한국 의료를 찾아오는 길을 한 줄의 선으로 그린 56초 광고. 영어 나레이션, 한국어 자막.',
+      "A 56-second ad that draws an international patient's path to Korean healthcare as a single line. English narration, Korean subtitles.",
+    ),
+  },
+  {
+    date: '2026.11',
+    title: l('문경 출사동이 AI 관광 홍보영상 출품', 'Mungyeong AI tourism film entry'),
+    desc: l(
+      '문경새재, 철로자전거, 출렁다리, 활공랜드를 3D 캐릭터 여행으로 엮은 61초 영상.',
+      'A 61-second 3D-character journey through Mungyeong Saejae, the rail bike, the suspension bridge and the paragliding park.',
+    ),
+  },
+  {
+    date: '2026.10',
+    title: l('탈ON 본선 발표영상', 'TalOn final-round pitch film'),
+    desc: l(
+      '소담 뮤직비디오 1분 32초와 실제 앱 시연 3분 5초로 구성한 5분 발표영상 — 안동 창업경진대회 장려상.',
+      'A five-minute pitch film: a 1:32 Sodam music video followed by a 3:05 live app demo — Encouragement Award, Andong Startup Competition.',
+    ),
+  },
+  {
+    date: '2026.09',
+    title: l('웹툰 「이음이랑, 강남 하루」 · 「재활용, 다시 보다」', "Webtoon 'A Day in Gangnam with Ieum' · 'Recycling, Seen Again'"),
+    desc: l(
+      '강남 공모전에 함께 낸 10컷 웹툰, 제10회 GR 홍보 공모전에 낸 25초 세로 숏폼.',
+      'A 10-panel webtoon submitted alongside the Gangnam short, and a 25-second vertical short for the 10th GR promotion contest.',
+    ),
+  },
+];
+
+// ---------------------------------------------------------------------------
 // 02 · Experience (newest first) + national R&D projects
 // ---------------------------------------------------------------------------
 
 export const EXPERIENCE: readonly Experience[] = [
+  {
+    period: '2026.08 –',
+    role: l('대표', 'Founder'),
+    org: l('Project V · 서림(SEORIM)', 'Project V · SEORIM'),
+    desc: l(
+      'AI 영상·버추얼 AI 인플루언서 1인 스튜디오. 숏폼·뮤직비디오·브랜드 필름을 기획부터 AI 이미지·영상·음악 제작, 편집·자막·나레이션, 다국어판, 게시까지 직접 수행 — 2차 모두의 창업 참여',
+      'A one-person studio for AI films and virtual AI influencers. Takes shorts, music videos and brand films from planning through AI image, video and music generation, editing, subtitles and narration, localisation and release — in the 2nd Modu-ui Changeop (모두의 창업) programme',
+    ),
+  },
   {
     period: '2024.06 – 2024.11',
     role: l('AI Researcher', 'AI Researcher'),
@@ -714,6 +1031,51 @@ export const PAPERS_DOMESTIC: readonly DomesticPaper[] = [
 
 export const AWARDS: readonly Award[] = [
   {
+    // Official finalist notice 2026-11-30; public check until 12-09, ceremony 12-10. Flip `pending` once confirmed.
+    id: 'mois-ai-video-2026',
+    year: '2026',
+    tier: l('한국지역정보개발원장 표창', "KLID President's Commendation"),
+    event: l('청년들이 만드는 첨단 공공서비스 AI영상 공모전', 'Youth Advanced Public Service AI Video Contest'),
+    detail: l(
+      '「길을 여는 초록 신호」 — 경북 상주시 긴급차량 우선신호시스템을 설명한 180초 공공서비스 영상',
+      "'The Green Signal That Clears the Way' — a 180-second film on Sangju's emergency-vehicle signal priority",
+    ),
+    org: l('행정안전부 · 한국지역정보개발원', 'Ministry of the Interior and Safety · KLID'),
+    date: l('2026.12', '2026.12'),
+    href: 'https://www.klid.or.kr/open/selectBoardDetail.do?PID=notice&bbsSeq=13857',
+    hrefLabel: l('발표 공지', 'Notice'),
+    pending: true,
+  },
+  {
+    id: 'andong-2026',
+    year: '2026',
+    tier: l('장려상 (안동형일자리사업단장상)', 'Encouragement Award'),
+    event: l('2026 안동 창업경진대회 · 예비창업자 부문', '2026 Andong Startup Competition · pre-founder track'),
+    detail: l(
+      "'탈ON' — 하회탈을 바꿔 쓰며 안동을 들려주는 AI 이야기 도깨비 · 본선 16팀",
+      "'TalOn' — an AI storytelling dokkaebi that guides visitors around Andong through Hahoe masks · 16 finalist teams",
+    ),
+    org: l('안동시 · 국립경국대학교 안동형일자리사업단', 'Andong City · Gyeongkuk National University'),
+    date: l('2026.11.06', '2026.11.06'),
+    href: 'https://www.anewsa.com/detail.php?number=3216615',
+    hrefLabel: l('기사', 'Article'),
+  },
+  {
+    id: 'gangnam-2026',
+    year: '2026',
+    tier: l('장려상 (강남구청장상)', "Encouragement Award (Gangnam Mayor's Award)"),
+    event: l('2026 강남 대전환!! AI 홍보콘텐츠 공모전 · 숏폼', '2026 Gangnam Great Transformation AI Promo Contest · short-form'),
+    detail: l(
+      '「그곳은 이미, 여기 강남」 — 강남구 미래 도시 정책을 주민의 하루로 풀어낸 82초 세로 숏폼',
+      "'It's Already Here, Gangnam' — an 82-second vertical short on Gangnam's future-city policies",
+    ),
+    org: l('서울특별시 강남구', 'Gangnam-gu, Seoul'),
+    date: l('2026.11.05', '2026.11.05'),
+    href: 'https://www.gangnam.go.kr/notice/view.do?not_ancmt_mgt_no=65866&mid=ID05_040201',
+    hrefLabel: l('수상작 발표', 'Results'),
+    extra: { label: l('영상 보기', 'Watch'), href: '#video-gangnam' },
+  },
+  {
     id: 'lh-compas-2026',
     year: '2026',
     tier: l('우수상 (LH사장상)', "Excellence Award (LH President's Award)"),
@@ -818,7 +1180,9 @@ export const UI = {
   // header
   navAbout: l('연구 철학', 'Philosophy'),
   navExperience: l('이력', 'Experience'),
-  navWork: l('대표 작업', 'Work'),
+  navProjectV: l('Project V', 'Project V'),
+  navVideo: l('영상', 'Films'),
+  navWork: l('연구·개발', 'R&D'),
   navPublications: l('논문', 'Publications'),
   navAwards: l('수상', 'Awards'),
   navContact: l('연락', 'Contact'),
@@ -828,7 +1192,6 @@ export const UI = {
   langToggleAria: l('English', '한국어'),
   emailAria: l('이메일 보내기', 'Send an email'),
   githubAria: l('GitHub 프로필', 'GitHub profile'),
-  phoneAria: l('전화 걸기', 'Call'),
   instagramAria: l('Instagram 프로필', 'Instagram profile'),
   scholarAria: l('Google Scholar 프로필', 'Google Scholar profile'),
   skipToContent: l('본문으로 건너뛰기', 'Skip to content'),
@@ -840,7 +1203,9 @@ export const UI = {
   // section titles
   secAbout: l('연구 철학', 'Research philosophy'),
   secExperience: l('이력', 'Experience'),
-  secWork: l('대표 작업', 'Selected work'),
+  secProjectV: l('Project V', 'Project V'),
+  secVideo: l('AI 영상', 'AI films'),
+  secWork: l('연구·개발 작업', 'Research & engineering'),
   secPublications: l('논문', 'Publications'),
   secAwards: l('수상과 기록', 'Awards & press'),
   secContact: l('연락', 'Contact'),
@@ -853,6 +1218,36 @@ export const UI = {
   // experience
   nationalHeading: l('국가과제 참여 이력', 'National R&D projects'),
   nationalIntro: l('6개 국가 연구과제에 참여하며 연구를 논문과 실제 시스템으로 완결했습니다.', 'Six national research projects, each closed out as papers and working systems.'),
+
+  // project v
+  pvIntro: l('버추얼 AI 인플루언서와 AI 영상을 만드는 1인 스튜디오.', 'A one-person studio for virtual AI influencers and AI films.'),
+  pvVisit: l('project-v.org 열기', 'Visit project-v.org'),
+  pvSiteAlt: l('서림 공식 사이트 project-v.org 첫 화면', 'The SEORIM home page at project-v.org'),
+  pvSiteCaption: l('project-v.org — 서림 공식 사이트', 'project-v.org — the SEORIM site'),
+  pvProductsHeading: l('만드는 것', 'What the studio makes'),
+  pvFlowHeading: l('버추얼 AI 인플루언서로 설계한 마케팅', 'Marketing built around virtual AI influencers'),
+  pvFlowIntro: l(
+    '캐릭터가 브랜드를 소개하고, 자체 채널이 모으고, 설문과 쿠폰으로 반응을 확인하는 구조.',
+    'The cast introduces the brand, owned channels gather the audience, and surveys and coupons measure the response.',
+  ),
+  pvCastCaption: l(
+    '온서(전통 문화·한복)와 다설(패션·음악) — 실사 · 그림 · 꼬마형 · 마스코트',
+    'Onseo (heritage, hanbok) and Daseol (fashion, music) — realistic · illustrated · chibi · mascot',
+  ),
+  pvMilestonesHeading: l('걸어온 길', 'Milestones'),
+
+  // video
+  videoIntro: l(
+    '기획부터 생성, 편집, 다국어판, 게시까지 혼자 끝내는 AI 영상.',
+    'AI films taken from brief to generation, edit, localisation and release by one person.',
+  ),
+  videoWideHeading: l('뮤직비디오 · 공공 영상', 'Music videos & public-service films'),
+  videoShortsHeading: l('숏폼 · 모델 필름 · 제품 필름', 'Shorts, model films & product films'),
+  videoMoreHeading: l('그 밖의 작업', 'More work'),
+  videoPlay: l('재생: {title}', 'Play: {title}'),
+  videoRole: l('역할', 'Role'),
+  videoWorkPage: l('작품 페이지', 'Work page'),
+  videoAllWorks: l('project-v.org에서 전체 작품 보기', 'See every work on project-v.org'),
 
   // work
   workIntro: l(
@@ -888,14 +1283,17 @@ export const UI = {
 
   // contact / footer
   contactLine: l("Let's build something real.", "Let's build something real."),
-  contactIntro: l('연구 협업, 채용, 프로젝트 제안 모두 환영합니다.', 'Open to research collaboration, hiring conversations and project proposals.'),
+  contactIntro: l(
+    '연구 협업, 채용, AI 영상·캐릭터 협업 제안 모두 환영합니다.',
+    'Open to research collaboration, hiring conversations, and AI film or character collaborations.',
+  ),
   contactEmail: l('이메일', 'Email'),
-  contactPhone: l('전화', 'Phone'),
+  contactProjectV: l('Project V', 'Project V'),
   contactGithub: l('GitHub', 'GitHub'),
   contactInstagram: l('Instagram', 'Instagram'),
   contactDemo: l('라이브 데모', 'Live demos'),
   contactScholar: l('Google Scholar', 'Google Scholar'),
-  footerUpdated: l('마지막 업데이트 2026.09', 'Last updated 2026.09'),
+  footerUpdated: l('마지막 업데이트 2026.12', 'Last updated 2026.12'),
   footerBuilt: l('Vite · React · Tailwind · GitHub Pages', 'Vite · React · Tailwind · GitHub Pages'),
   footerRole: l('AI Researcher / Deep Learning Engineer', 'AI Researcher / Deep Learning Engineer'),
 } as const satisfies Record<string, L>;

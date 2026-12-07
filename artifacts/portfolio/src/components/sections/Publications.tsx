@@ -112,7 +112,7 @@ export default function Publications() {
   );
 
   return (
-    <Section id="publications" num="04" title={UI.secPublications} aside={aside}>
+    <Section id="publications" num="06" title={UI.secPublications} aside={aside}>
       {/* Block A — SCI(E) */}
       <h3 className="text-lg font-semibold">
         {t(UI.pubsSciHeading)}

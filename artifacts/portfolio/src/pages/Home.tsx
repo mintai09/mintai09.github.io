@@ -3,6 +3,8 @@ import SiteHeader from '@/components/SiteHeader';
 import Hero from '@/components/Hero';
 import About from '@/components/sections/About';
 import Experience from '@/components/sections/Experience';
+import ProjectV from '@/components/sections/ProjectV';
+import Video from '@/components/sections/Video';
 import Work from '@/components/sections/Work';
 import Publications from '@/components/sections/Publications';
 import Awards from '@/components/sections/Awards';
@@ -24,6 +26,8 @@ export default function Home() {
         <Hero />
         <About />
         <Experience />
+        <ProjectV />
+        <Video />
         <Work />
         <Publications />
         <Awards />

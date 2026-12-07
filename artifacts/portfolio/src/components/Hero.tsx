@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Github, GraduationCap, Instagram, Mail, Phone } from 'lucide-react';
+import { ExternalLink, Github, Globe, GraduationCap, Instagram, Mail } from 'lucide-react';
 import profileImg from '@/assets/profile.jpg';
 import { KEYWORDS, LINKS, METRICS, PROFILE, UI } from '@/data/content';
 import { useLang } from '@/i18n/LangContext';
@@ -33,9 +33,15 @@ export default function Hero() {
                 </a>
               </li>
               <li>
-                <a href={LINKS.phoneHref} className={CONTACT} data-testid="link-hero-contact-phone">
-                  <Phone className={CONTACT_ICON} aria-hidden="true" />
-                  {LINKS.phone}
+                <a
+                  href={LINKS.projectv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={CONTACT}
+                  data-testid="link-hero-contact-projectv"
+                >
+                  <Globe className={CONTACT_ICON} aria-hidden="true" />
+                  {LINKS.projectvLabel}
                 </a>
               </li>
               <li>

@@ -1,4 +1,4 @@
-import { Github, GraduationCap, Instagram, Mail, MonitorPlay, Phone } from 'lucide-react';
+import { Github, Globe, GraduationCap, Instagram, Mail, MonitorPlay } from 'lucide-react';
 import { LINKS, PROFILE, UI } from '@/data/content';
 import { useLang } from '@/i18n/LangContext';
 
@@ -14,7 +14,7 @@ export default function Contact() {
     <footer id="contact" className="scroll-mt-20 border-t-2 border-foreground py-16 md:py-20">
       <div className="max-w-6xl mx-auto px-6 md:px-10 grid lg:grid-cols-[13rem_1fr] gap-x-12 gap-y-8">
         <div className="lg:self-start">
-          <p className="font-mono text-xs text-muted-foreground">06</p>
+          <p className="font-mono text-xs text-muted-foreground">08</p>
           <h2 className="mt-1 text-[1.75rem] md:text-[2rem] font-bold tracking-[-0.02em] leading-[1.2] break-keep">
             {t(UI.secContact)}
           </h2>
@@ -35,9 +35,15 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a href={LINKS.phoneHref} className={LINK_CLASS} data-testid="link-contact-phone">
-                  <Phone className={ICON_CLASS} aria-hidden="true" />
-                  {LINKS.phone}
+                <a
+                  href={LINKS.projectv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                  data-testid="link-contact-projectv"
+                >
+                  <Globe className={ICON_CLASS} aria-hidden="true" />
+                  {LINKS.projectvLabel}
                 </a>
               </li>
               <li>
